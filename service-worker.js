@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abolfazl-pwa-v1';
+const CACHE_NAME = 'abolfazl-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
+  './auth.js',
 ];
 
 self.addEventListener('install', (event) => {
