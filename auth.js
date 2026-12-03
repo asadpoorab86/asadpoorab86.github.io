@@ -4,7 +4,7 @@
 /* ============================= */
 
 // رمز عبور دلخواه خودت را اینجا قرار بده
-const WEBSITE_PASSWORD = "ChangeMe-2026!";
+const WEBSITE_PASSWORD = "1234";
 
 // کلید وضعیت ورود
 const SESSION_KEY = "abolfazl_authenticated";
