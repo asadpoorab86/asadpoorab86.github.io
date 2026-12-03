@@ -1,411 +1,739 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#071426">
     <meta name="description" content="ابوالفضل چرخ تاب">
+
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <title>Abolfazl Charkhtab</title>
+
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Goftino -->
     <script type="text/javascript">
-  !function(){var i="FaagLH",d=document,g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.type="text/javascript",g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}();
-</script>
+        !function(){
+            var i="FaagLH",
+            d=document,
+            g=d.createElement("script"),
+            s="https://www.goftino.com/widget/"+i,
+            l=localStorage.getItem("goftino_"+i);
+
+            g.type="text/javascript";
+            g.async=!0;
+            g.src=l?s+"?o="+l:s;
+
+            d.getElementsByTagName("head")[0].appendChild(g);
+        }();
+    </script>
+
 </head>
+
 <body>
 
-  <!-- Header -->
-<header>
-    <nav class="navbar">
+<!-- ============================= -->
+<!-- LOGIN PANEL -->
+<!-- ============================= -->
 
-        <h2 class="logo">Abolfazl</h2>
+<div id="login-screen">
 
-        <!-- Hamburger Menu -->
-        <input type="checkbox" id="menu-toggle">
+    <div class="login-card">
 
-        <label for="menu-toggle" class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </label>
+        <div class="login-icon">🔐</div>
 
-        <ul class="nav-links">
-            <li><a href="#home">خانه</a></li>
-            <li><a href="#about">درباره من</a></li>
-            <li><a href="#skills">مهارت‌ها</a></li>
-            <li><a href="#education">تحصیلات</a></li>
-            <li><a href="#projects">پروژه‌ها</a></li>
-            <li><a href="#contact">تماس با من</a></li>
-            <li><a href="#gallery">گالری تصاویر</a></li>
-        </ul>
+        <h2>ورود به وب‌سایت</h2>
 
-    </nav>
-</header>
+        <p>
+            برای مشاهده وب‌سایت، رمز عبور را وارد کنید.
+        </p>
 
-    <!-- Home Section -->
-    <section class="hero" id="home">
+        <form id="login-form">
 
-        <div class="hero-content">
-            <p class="welcome">سلام، به وب سایت شخصی من خوش آمدید</p>
+            <div class="password-box">
 
-            <h1>من یک دانشجوی <span>کاردانی کامپیوتر</span> هستم</h1>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="رمز عبور را وارد کنید"
+                    autocomplete="current-password"
+                    required
+                >
 
-            <p class="hero-description">
-                علاقه‌مند به دنیای برنامه‌نویسی، طراحی وب،
-                تکنولوژی و یادگیری مهارت‌های جدید.
-            </p>
+                <button type="button" id="toggle-password">
+                    نمایش
+                </button>
 
-            <a href="#about" class="btn">بیشتر درباره من</a>
-        </div>
-
-        <div class="profile-image">
-            <!-- تصویر خود را در پوشه images قرار دهید -->
-            <img src="images/profile.jpg" alt="تصویر پروفایل من">
-        </div>
-
-    </section>
-
-
-<!-- Image Slider Section -->
-<section class="section slider-section" id="gallery">
-
-    <h2 class="section-title">گالری تصاویر</h2>
-
-    <p class="slider-description">
-        مجموعه‌ای از تصاویر و فعالیت‌های من
-    </p>
-
-    <div class="slider-container">
-
-        <div class="slides">
-
-            <div class="slide active">
-                <img src="images/slide1.jpg" alt="تصویر اول">
-                <div class="slide-caption">
-                    <h3>تصویر اول</h3>
-                    <p>توضیحی درباره تصویر اول</p>
-                </div>
             </div>
 
-            <div class="slide">
-                <img src="images/slide2.jpg" alt="تصویر دوم">
-                <div class="slide-caption">
-                    <h3>تصویر دوم</h3>
-                    <p>توضیحی درباره تصویر دوم</p>
-                </div>
-            </div>
+            <p id="login-error"></p>
 
-            <div class="slide">
-                <img src="images/slide3.jpg" alt="تصویر سوم">
-                <div class="slide-caption">
-                    <h3>تصویر سوم</h3>
-                    <p>توضیحی درباره تصویر سوم</p>
-                </div>
-            </div>
+            <button type="submit" class="login-btn">
+                ورود به سایت
+            </button>
 
-            <div class="slide">
-                <img src="images/slide4.jpg" alt="تصویر چهارم">
-                <div class="slide-caption">
-                    <h3>تصویر چهارم</h3>
-                    <p>توضیحی درباره تصویر چهارم</p>
-                </div>
-            </div>
+        </form>
 
-        </div>
-
-        <!-- Previous Button -->
-        <button class="slider-btn prev" onclick="changeSlide(-1)">
-            &#10094;
-        </button>
-
-        <!-- Next Button -->
-        <button class="slider-btn next" onclick="changeSlide(1)">
-            &#10095;
-        </button>
-
-        <!-- Slider Dots -->
-        <div class="slider-dots">
-            <span class="dot active" onclick="currentSlide(0)"></span>
-            <span class="dot" onclick="currentSlide(1)"></span>
-            <span class="dot" onclick="currentSlide(2)"></span>
-            <span class="dot" onclick="currentSlide(3)"></span>
+        <div class="login-footer">
+            Abolfazl Charkhtab
         </div>
 
     </div>
 
-</section>
-    
+</div>
 
-    <!-- About Section -->
-    <section class="section" id="about">
 
-        <h2 class="section-title">درباره من</h2>
+<!-- ============================= -->
+<!-- PROTECTED WEBSITE -->
+<!-- ============================= -->
 
-        <div class="about-box">
-            <p>
-                من ابوالفضل چرخ تاب هستم . دانشجوی موسسه حکیم طوس علاقه مند به برنامه‌نویسی و یادگیری علوم جدید
+<div id="protected-site">
+
+
+    <!-- Header -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <h2 class="logo">Abolfazl</h2>
+
+            <!-- Hamburger Menu -->
+
+            <input type="checkbox" id="menu-toggle">
+
+            <label for="menu-toggle" class="hamburger">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </label>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">خانه</a></li>
+                <li><a href="#about">درباره من</a></li>
+                <li><a href="#skills">مهارت‌ها</a></li>
+                <li><a href="#education">تحصیلات</a></li>
+                <li><a href="#projects">پروژه‌ها</a></li>
+                <li><a href="#contact">تماس با من</a></li>
+                <li><a href="#gallery">گالری تصاویر</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ============================= -->
+    <!-- HOME SECTION -->
+    <!-- ============================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="welcome">
+                سلام، به وب سایت شخصی من خوش آمدید
             </p>
 
-            <!-- <p>
-                Lorem ipsum dolor sit amet consectetur
-                adipisicing elit. Adipisci, consequatur!
-                Quisquam exercitationem, neque dolorem
-                necessitatibus.
-            </p> -->
+            <h1>
+                من یک دانشجوی
+                <span>کاردانی کامپیوتر</span>
+                هستم
+            </h1>
 
+            <p class="hero-description">
+
+                علاقه‌مند به دنیای برنامه‌نویسی، طراحی وب،
+                تکنولوژی و یادگیری مهارت‌های جدید.
+
+            </p>
+
+            <a href="#about" class="btn">
+                بیشتر درباره من
+            </a>
+
+        </div>
+
+        <div class="profile-image">
+
+            <img src="images/profile.jpg" alt="تصویر پروفایل من">
 
         </div>
 
     </section>
 
-    <!-- Skills Section -->
+
+    <!-- ============================= -->
+    <!-- IMAGE SLIDER -->
+    <!-- ============================= -->
+
+    <section class="section slider-section" id="gallery">
+
+        <h2 class="section-title">
+            گالری تصاویر
+        </h2>
+
+        <p class="slider-description">
+            مجموعه‌ای از تصاویر و فعالیت‌های من
+        </p>
+
+        <div class="slider-container">
+
+            <div class="slides">
+
+                <div class="slide active">
+
+                    <img src="images/slide1.jpg" alt="تصویر اول">
+
+                    <div class="slide-caption">
+
+                        <h3>تصویر اول</h3>
+
+                        <p>توضیحی درباره تصویر اول</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="slide">
+
+                    <img src="images/slide2.jpg" alt="تصویر دوم">
+
+                    <div class="slide-caption">
+
+                        <h3>تصویر دوم</h3>
+
+                        <p>توضیحی درباره تصویر دوم</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="slide">
+
+                    <img src="images/slide3.jpg" alt="تصویر سوم">
+
+                    <div class="slide-caption">
+
+                        <h3>تصویر سوم</h3>
+
+                        <p>توضیحی درباره تصویر سوم</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="slide">
+
+                    <img src="images/slide4.jpg" alt="تصویر چهارم">
+
+                    <div class="slide-caption">
+
+                        <h3>تصویر چهارم</h3>
+
+                        <p>توضیحی درباره تصویر چهارم</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Previous Button -->
+
+            <button class="slider-btn prev" onclick="changeSlide(-1)">
+                &#10094;
+            </button>
+
+
+            <!-- Next Button -->
+
+            <button class="slider-btn next" onclick="changeSlide(1)">
+                &#10095;
+            </button>
+
+
+            <!-- Slider Dots -->
+
+            <div class="slider-dots">
+
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- ABOUT SECTION -->
+    <!-- ============================= -->
+
+    <section class="section" id="about">
+
+        <h2 class="section-title">
+            درباره من
+        </h2>
+
+        <div class="about-box">
+
+            <p>
+                من ابوالفضل چرخ تاب هستم.
+                دانشجوی موسسه حکیم طوس،
+                علاقه‌مند به برنامه‌نویسی و یادگیری علوم جدید.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- SKILLS SECTION -->
+    <!-- ============================= -->
+
     <section class="section skills-section" id="skills">
 
-        <h2 class="section-title">مهارت‌های من</h2>
+        <h2 class="section-title">
+            مهارت‌های من
+        </h2>
 
         <div class="cards">
 
             <div class="card">
+
                 <h3>HTML</h3>
-                <p>ساختار صفحات وب و طراحی محتوای سایت</p>
+
+                <p>
+                    ساختار صفحات وب و طراحی محتوای سایت
+                </p>
+
             </div>
 
+
             <div class="card">
+
                 <h3>CSS</h3>
-                <p>طراحی ظاهری، رنگ‌بندی و چیدمان صفحات</p>
+
+                <p>
+                    طراحی ظاهری، رنگ‌بندی و چیدمان صفحات
+                </p>
+
             </div>
 
+
             <div class="card">
+
                 <h3>Python</h3>
-                <p>برنامه‌نویسی و حل مسائل الگوریتمی</p>
+
+                <p>
+                    برنامه‌نویسی و حل مسائل الگوریتمی
+                </p>
+
             </div>
 
+
             <div class="card">
+
                 <h3>C++</h3>
-                <p>آشنایی با مفاهیم برنامه‌نویسی و الگوریتم</p>
+
+                <p>
+                    آشنایی با مفاهیم برنامه‌نویسی و الگوریتم
+                </p>
+
             </div>
 
         </div>
 
     </section>
 
-    <!-- Education Section -->
+
+    <!-- ============================= -->
+    <!-- EDUCATION SECTION -->
+    <!-- ============================= -->
+
     <section class="section" id="education">
 
-        <h2 class="section-title">سوابق تحصیلی</h2>
+        <h2 class="section-title">
+            سوابق تحصیلی
+        </h2>
 
         <div class="education-box">
 
             <div class="education-item">
+
                 <h3>کاردانی کامپیوتر</h3>
+
                 <span>۱۴۰۴ - اکنون</span>
-                <!-- <p>
-                    Lorem ipsum dolor sit amet,
-                    consectetur adipisicing elit.
-                    Repellendus, accusamus.
-                </p> -->
+
             </div>
 
+
             <div class="education-item">
+
                 <h3>دوره متوسطه</h3>
+
                 <span>۱۴۰۱ - ۱۴۰۴</span>
-                <!-- <p>
-                    Lorem ipsum dolor sit amet,
-                    consectetur adipisicing elit.
-                </p> -->
+
             </div>
 
         </div>
 
     </section>
 
-    <!-- Projects Section -->
+
+    <!-- ============================= -->
+    <!-- PROJECTS SECTION -->
+    <!-- ============================= -->
+
     <section class="section skills-section" id="projects">
 
-        <h2 class="section-title">پروژه‌های من</h2>
+        <h2 class="section-title">
+            پروژه‌های من
+        </h2>
 
         <div class="cards">
 
             <div class="card project-card">
+
                 <h3>پروژه طراحی وب</h3>
-                <!-- <p>
-                    Lorem ipsum dolor sit amet,
-                    consectetur adipisicing elit.
-                </p> -->
+
             </div>
 
+
             <div class="card project-card">
+
                 <h3>پروژه برنامه‌نویسی</h3>
-                <!-- <p>
-                    Lorem ipsum dolor sit amet,
-                    consectetur adipisicing elit.
-                </p> -->
+
             </div>
 
+
             <div class="card project-card">
+
                 <h3>پروژه دانشگاهی</h3>
-                <!-- <p>
-                    Lorem ipsum dolor sit amet,
-                    consectetur adipisicing elit.
-                </p> -->
+
             </div>
 
         </div>
 
     </section>
 
-   
+
+    <!-- ============================= -->
+    <!-- CONTACT SECTION -->
+    <!-- ============================= -->
+
+    <section class="section contact-section" id="contact">
+
+        <h2 class="section-title">
+            فرم اطلاعات دانشجو
+        </h2>
+
+        <p class="contact-description">
+            لطفاً جهت ثبت اطلاعات، فرم زیر را تکمیل نمایید.
+        </p>
 
 
-    <!-- Contact Section -->
-<section class="section contact-section" id="contact">
+        <form
+            class="contact-form"
+            action="https://formsubmit.co/asadpoorab86@gmail.com"
+            method="POST"
+        >
 
-    <h2 class="section-title">فرم اطلاعات دانشجو</h2>
+            <input
+                type="hidden"
+                name="_subject"
+                value="ثبت اطلاعات جدید از سایت شخصی"
+            >
 
-    <p class="contact-description">
-        لطفاً جهت ثبت اطلاعات، فرم زیر را تکمیل نمایید.
-    </p>
+            <input
+                type="hidden"
+                name="_template"
+                value="table"
+            >
 
-    <form class="contact-form" action="https://formsubmit.co/asadpoorab86@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="ثبت اطلاعات جدید از سایت شخصی">
-        <input type="hidden" name="_template" value="table">
 
-        <div class="form-row">
+            <div class="form-row">
 
-            <div class="form-group">
-                <label for="firstname">نام:</label>
-                <input type="text" id="firstname" name="firstname"
-                       placeholder="نام خود را وارد کنید"
-                       required>
+                <div class="form-group">
+
+                    <label for="firstname">نام:</label>
+
+                    <input
+                        type="text"
+                        id="firstname"
+                        name="firstname"
+                        placeholder="نام خود را وارد کنید"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="lastname">نام خانوادگی:</label>
+
+                    <input
+                        type="text"
+                        id="lastname"
+                        name="lastname"
+                        placeholder="نام خانوادگی خود را وارد کنید"
+                        required
+                    >
+
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label for="lastname">نام خانوادگی:</label>
-                <input type="text" id="lastname" name="lastname"
-                       placeholder="نام خانوادگی خود را وارد کنید"
-                       required>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="nationalcode">کد ملی:</label>
+
+                    <input
+                        type="text"
+                        id="nationalcode"
+                        name="nationalcode"
+                        placeholder="کد ملی ۱۰ رقمی"
+                        maxlength="10"
+                        inputmode="numeric"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentid">شماره دانشجویی:</label>
+
+                    <input
+                        type="text"
+                        id="studentid"
+                        name="studentid"
+                        placeholder="شماره دانشجویی"
+                        required
+                    >
+
+                </div>
+
             </div>
 
-        </div>
 
-        <div class="form-row">
+            <div class="form-row">
 
-            <div class="form-group">
-                <label for="nationalcode">کد ملی:</label>
-                <input type="text" id="nationalcode" name="nationalcode"
-                       placeholder="کد ملی ۱۰ رقمی"
-                       maxlength="10"
-                       inputmode="numeric"
-                       required>
+                <div class="form-group">
+
+                    <label for="email">ایمیل:</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">شماره موبایل:</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="09120000000"
+                    >
+
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label for="studentid">شماره دانشجویی:</label>
-                <input type="text" id="studentid" name="studentid"
-                       placeholder="شماره دانشجویی"
-                       required>
-            </div>
 
-        </div>
-
-        <div class="form-row">
+            <!-- Gender -->
 
             <div class="form-group">
-                <label for="email">ایمیل:</label>
-                <input type="email" id="email" name="email"
-                       placeholder="example@gmail.com">
+
+                <label>جنسیت:</label>
+
+                <div class="radio-group">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="male"
+                            required
+                        >
+
+                        مرد
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="female"
+                        >
+
+                        زن
+
+                    </label>
+
+                </div>
+
             </div>
+
+
+            <!-- Education -->
 
             <div class="form-group">
-                <label for="phone">شماره موبایل:</label>
-                <input type="tel" id="phone" name="phone"
-                       placeholder="09120000000">
-            </div>
 
-        </div>
-
-        <!-- Gender -->
-        <div class="form-group">
-            <label>جنسیت:</label>
-
-            <div class="radio-group">
-
-                <label>
-                    <input type="radio" name="gender" value="male" required>
-                    مرد
+                <label for="field">
+                    رشته تحصیلی:
                 </label>
 
-                <label>
-                    <input type="radio" name="gender" value="female">
-                    زن
-                </label>
+                <select id="field" name="field">
+
+                    <option value="">
+                        انتخاب رشته
+                    </option>
+
+                    <option>مهندسی کامپیوتر</option>
+                    <option>مهندسی برق</option>
+                    <option>مهندسی عمران</option>
+                    <option>مهندسی صنایع</option>
+                    <option>سایر رشته‌ها</option>
+
+                </select>
 
             </div>
-        </div>
 
-        <!-- Education -->
-        <div class="form-group">
-            <label for="field">رشته تحصیلی:</label>
 
-            <select id="field" name="field">
-                <option value="">انتخاب رشته</option>
-                <option>مهندسی کامپیوتر</option>
-                <option>مهندسی برق</option>
-                <option>مهندسی عمران</option>
-                <option>مهندسی صنایع</option>
-                <option>سایر رشته‌ها</option>
-            </select>
-        </div>
+            <!-- Description -->
 
-        <!-- Description -->
-        <div class="form-group">
-            <label for="message">توضیحات:</label>
+            <div class="form-group">
 
-            <textarea id="message" name="message"
-                      rows="5"
-                      placeholder="توضیحات خود را وارد کنید..."></textarea>
-        </div>
+                <label for="message">
+                    توضیحات:
+                </label>
 
-        <!-- Buttons -->
-        <div class="form-buttons">
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="توضیحات خود را وارد کنید..."
+                ></textarea>
 
-            <button type="submit" class="submit-btn">
-                ثبت اطلاعات
-            </button>
+            </div>
 
-            <button type="reset" class="reset-btn">
-                پاک کردن فرم
-            </button>
 
-        </div>
+            <!-- Buttons -->
 
-    </form>
+            <div class="form-buttons">
 
-</section>
+                <button type="submit" class="submit-btn">
+                    ثبت اطلاعات
+                </button>
 
-    <!-- Footer -->
+                <button type="reset" class="reset-btn">
+                    پاک کردن فرم
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- FOOTER -->
+    <!-- ============================= -->
+
     <footer>
-        <p>تمامی حقوق این وب سایت متعلق به من است.</p>
-        <p>Designed with HTML & CSS | 2026</p>
+
+        <p>
+            تمامی حقوق این وب سایت متعلق به من است.
+        </p>
+
+        <p>
+            Designed with HTML & CSS | 2026
+        </p>
+
     </footer>
 
 
-    <script src="script.js"></script>
-    <script>
-      if ('serviceWorker' in navigator) {
+</div>
+
+<!-- END OF PROTECTED WEBSITE -->
+
+
+<!-- ============================= -->
+<!-- JAVASCRIPT FILES -->
+<!-- ============================= -->
+
+<script src="auth.js"></script>
+
+<script src="script.js"></script>
+
+
+<!-- ============================= -->
+<!-- SERVICE WORKER -->
+<!-- ============================= -->
+
+<script>
+
+    if ('serviceWorker' in navigator) {
+
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./service-worker.js').catch(function (error) {
-            console.error('Service worker registration failed:', error);
-          });
+
+            navigator.serviceWorker.register('./service-worker.js')
+                .catch(function (error) {
+
+                    console.error(
+                        'Service worker registration failed:',
+                        error
+                    );
+
+                });
+
         });
-      }
-    </script>
+
+    }
+
+</script>
 
 </body>
 </html>
