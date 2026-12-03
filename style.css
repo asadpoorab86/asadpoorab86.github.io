@@ -659,3 +659,134 @@ footer {
     }
 
 }
+
+
+
+/* ============================= */
+/* Login Panel */
+/* ============================= */
+
+#protected-site {
+    display: none;
+}
+
+body.authenticated #protected-site {
+    display: block;
+}
+
+#login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at top, #164263, transparent 55%),
+        #071426;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    padding: 40px 30px;
+    background: #111c32;
+    border: 1px solid #263d5a;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 50px #00000066;
+}
+
+.login-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.login-card h2 {
+    color: #38bdf8;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.password-box {
+    display: flex;
+    align-items: center;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.password-box:focus-within {
+    border-color: #38bdf8;
+}
+
+.password-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 14px;
+}
+
+.password-box input::placeholder {
+    color: #64748b;
+}
+
+#toggle-password {
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #38bdf8;
+    cursor: pointer;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: #0ea5e9;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+#login-error {
+    color: #f87171;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.login-footer {
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 450px) {
+    .login-card {
+        padding: 30px 20px;
+    }
+}
