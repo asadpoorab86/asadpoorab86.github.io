@@ -34,6 +34,22 @@ function playUiSound(type = "click") {
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
             osc.start(now);
             osc.stop(now + 0.23);
+        } else if (type === "eat") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(580, now);
+            osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.start(now);
+            osc.stop(now + 0.11);
+        } else if (type === "gameover") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(90, now + 0.28);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.31);
         }
     } catch (_) {}
 }
@@ -69,7 +85,8 @@ function showToast(message) {
 /* =========================================
    3. DUAL-MODE CANVAS (NEURAL WEB / MATRIX)
    ========================================= */
-let canvasMode = "neural"; // 'neural' or 'matrix'
+let canvasMode = "neural";
+let currentAccentRgb = "56, 189, 248";
 
 (function initBackgroundCanvas() {
     const canvas = document.getElementById("bg-canvas");
@@ -84,7 +101,7 @@ let canvasMode = "neural"; // 'neural' or 'matrix'
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
 
-        const count = Math.min(55, Math.floor((width * height) / 22000));
+        const count = Math.min(50, Math.floor((width * height) / 24000));
         particles = Array.from({ length: count }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
@@ -104,57 +121,58 @@ let canvasMode = "neural"; // 'neural' or 'matrix'
     });
 
     function render() {
-        const rgb = getComputedStyle(document.documentElement)
-            .getPropertyValue("--accent-rgb").trim() || "56, 189, 248";
+        if (!document.hidden) {
+            const rgb = currentAccentRgb;
 
-        if (canvasMode === "matrix") {
-            ctx.fillStyle = "rgba(2, 4, 10, 0.08)";
-            ctx.fillRect(0, 0, width, height);
-            ctx.fillStyle = `rgba(${rgb}, 0.65)`;
-            ctx.font = "14px JetBrains Mono, monospace";
+            if (canvasMode === "matrix") {
+                ctx.fillStyle = "rgba(2, 4, 10, 0.08)";
+                ctx.fillRect(0, 0, width, height);
+                ctx.fillStyle = `rgba(${rgb}, 0.65)`;
+                ctx.font = "14px JetBrains Mono, monospace";
 
-            for (let i = 0; i < drops.length; i++) {
-                const text = chars[Math.floor(Math.random() * chars.length)];
-                ctx.fillText(text, i * 22, drops[i] * 22);
-                if (drops[i] * 22 > height && Math.random() > 0.975) drops[i] = 0;
-                drops[i]++;
-            }
-        } else {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                if (p.x < 0 || p.x > width) p.vx *= -1;
-                if (p.y < 0 || p.y > height) p.vy *= -1;
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${rgb}, 0.55)`;
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const p2 = particles[j];
-                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 130) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 130) * 0.16})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.stroke();
-                    }
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * 22, drops[i] * 22);
+                    if (drops[i] * 22 > height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
                 }
+            } else {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
 
-                if (mouse.x !== null) {
-                    const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                    if (mDist < 160) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(${rgb}, ${(1 - mDist / 160) * 0.28})`;
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${rgb}, 0.55)`;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 130) * 0.16})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (mouse.x !== null) {
+                        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+                        if (mDist < 160) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.strokeStyle = `rgba(${rgb}, ${(1 - mDist / 160) * 0.28})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
                     }
                 }
             }
@@ -195,7 +213,7 @@ function toggleMatrixMode() {
             requestAnimationFrame(loop);
         })();
 
-        document.querySelectorAll("a, button, input, select, textarea, .project-card, .radio-card").forEach(el => {
+        document.querySelectorAll("a, button, input, select, textarea, .project-card, .radio-card, .slide").forEach(el => {
             el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
             el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
         });
@@ -227,9 +245,15 @@ function toggleMatrixMode() {
 })();
 
 /* =========================================
-   5. THEME SWITCHER
+   5. THEME SWITCHER (WITH PERSISTENCE)
    ========================================= */
 const themeDots = document.querySelectorAll(".theme-dot");
+const themeRgbMap = {
+    cyan: "56, 189, 248",
+    emerald: "16, 185, 129",
+    violet: "192, 132, 252",
+    gold: "251, 191, 36"
+};
 const themeLabels = {
     cyan: "پالت فیروزه‌ای سایبری فعال شد",
     emerald: "پالت زمردی مدرن فعال شد",
@@ -237,16 +261,26 @@ const themeLabels = {
     gold: "پالت طلایی سلطنتی (Solar Gold) فعال شد"
 };
 
-function applyTheme(themeName) {
+function applyTheme(themeName, silent = false) {
+    if (!themeRgbMap[themeName]) return;
     document.documentElement.setAttribute("data-theme", themeName);
+    currentAccentRgb = themeRgbMap[themeName];
     themeDots.forEach(d => d.classList.toggle("active", d.dataset.setTheme === themeName));
-    playUiSound("click");
-    showToast(themeLabels[themeName] || "تم تغییر کرد");
+    try { localStorage.setItem("abolfazl_theme", themeName); } catch (_) {}
+    if (!silent) {
+        playUiSound("click");
+        showToast(themeLabels[themeName] || "تم تغییر کرد");
+    }
 }
 
 themeDots.forEach(dot => {
     dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
 });
+
+try {
+    const savedTheme = localStorage.getItem("abolfazl_theme");
+    if (savedTheme && themeRgbMap[savedTheme]) applyTheme(savedTheme, true);
+} catch (_) {}
 
 /* =========================================
    6. HERO DYNAMIC TYPING EFFECT
@@ -284,7 +318,7 @@ themeDots.forEach(dot => {
 })();
 
 /* =========================================
-   7. CINEMATIC SLIDER (SWIPE + TIMER)
+   7. CINEMATIC SLIDER & GALLERY LIGHTBOX
    ========================================= */
 let slideIndex = 0;
 const slides = document.querySelectorAll(".slide");
@@ -335,6 +369,30 @@ if (slides.length) {
     resetSliderLoop();
 }
 
+const lightboxModal = document.getElementById("lightbox-modal");
+const lightboxClose = document.getElementById("lightbox-close");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxTitle = document.getElementById("lightbox-title");
+const lightboxDesc = document.getElementById("lightbox-desc");
+
+slides.forEach(slide => {
+    slide.addEventListener("click", () => {
+        if (!lightboxModal) return;
+        playUiSound("click");
+        lightboxImg.src = slide.dataset.fullSrc || "";
+        lightboxTitle.textContent = slide.dataset.fullTitle || "";
+        lightboxDesc.textContent = slide.dataset.fullDesc || "";
+        lightboxModal.classList.add("open");
+    });
+});
+
+if (lightboxClose && lightboxModal) {
+    lightboxClose.addEventListener("click", () => lightboxModal.classList.remove("open"));
+    lightboxModal.addEventListener("click", (e) => {
+        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+    });
+}
+
 if (sliderContainer) {
     sliderContainer.addEventListener("mouseenter", () => clearInterval(slideTimer));
     sliderContainer.addEventListener("mouseleave", resetSliderLoop);
@@ -348,25 +406,149 @@ if (sliderContainer) {
 }
 
 /* =========================================
-   8. INTERACTIVE CLI TERMINAL
+   8. GLOBAL GEO-RADAR & SATELLITE MAP HUB
+   ========================================= */
+const geoNodes = {
+    silicon: {
+        code: "NODE // US-CA-SV01",
+        title: "سیلیکون ولی، کالیفرنیا",
+        desc: "قلب تپنده نوآوری، هوش مصنوعی و شرکت‌های پیشرو فناوری جهان در خلیج سانفرانسیسکو.",
+        coords: "37.3875° N, 122.0575° W",
+        lat: "37.3875",
+        lng: "-122.0575",
+        zoom: "12",
+        tz: "America/Los_Angeles",
+        ping: "18 ms",
+        elevation: "32 m",
+        sector: "TECH HQ"
+    },
+    mashhad: {
+        code: "NODE // IR-KH-MSH02",
+        title: "مشهد • موسسه آموزش عالی حکیم طوس",
+        desc: "پایگاه علمی و دانشگاهی در خراسان رضوی؛ محل تحصیل و توسعه پروژه‌های نرم‌افزاری.",
+        coords: "36.3350° N, 59.5200° E",
+        lat: "36.3350",
+        lng: "59.5200",
+        zoom: "14",
+        tz: "Asia/Tehran",
+        ping: "12 ms",
+        elevation: "995 m",
+        sector: "ACADEMIC"
+    },
+    tokyo: {
+        code: "NODE // JP-TYO-SH03",
+        title: "توکیو، شیبویا (ژاپن)",
+        desc: "یکی از پیشرفته‌ترین قطب‌های رباتیک، الکترونیک و معماری مدرن دیجیتال در شرق آسیا.",
+        coords: "35.6580° N, 139.7016° E",
+        lat: "35.6580",
+        lng: "139.7016",
+        zoom: "13",
+        tz: "Asia/Tokyo",
+        ping: "34 ms",
+        elevation: "20 m",
+        sector: "ROBOTICS"
+    },
+    zurich: {
+        code: "NODE // CH-ZRH-AI04",
+        title: "زوریخ، سوئیس",
+        desc: "مرکز پژوهش‌های الگوریتمی، امنیت سایبری و مهندسی دقیق در قلب اروپا.",
+        coords: "47.3769° N, 8.5417° E",
+        lat: "47.3769",
+        lng: "8.5417",
+        zoom: "13",
+        tz: "Europe/Zurich",
+        ping: "24 ms",
+        elevation: "408 m",
+        sector: "AI LAB"
+    }
+};
+
+let activeGeoKey = "silicon";
+
+function selectGeoNode(nodeKey, silent = false) {
+    const node = geoNodes[nodeKey];
+    if (!node) return;
+    activeGeoKey = nodeKey;
+
+    const mapFrame = document.getElementById("google-map-frame");
+    const coordsEl = document.getElementById("geo-coords-readout");
+    const extLink = document.getElementById("geo-external-link");
+    const codeEl = document.getElementById("geo-node-code");
+    const titleEl = document.getElementById("geo-node-title");
+    const descEl = document.getElementById("geo-node-desc");
+    const pingEl = document.getElementById("geo-ping");
+    const elevEl = document.getElementById("geo-elevation");
+    const sectorEl = document.getElementById("geo-sector");
+
+    if (mapFrame) {
+        mapFrame.src = `https://maps.google.com/maps?q=${node.lat},${node.lng}&hl=fa&z=${node.zoom}&output=embed`;
+    }
+    if (coordsEl) coordsEl.textContent = node.coords;
+    if (extLink) extLink.href = `https://www.google.com/maps/search/?api=1&query=${node.lat},${node.lng}`;
+    if (codeEl) codeEl.textContent = node.code;
+    if (titleEl) titleEl.textContent = node.title;
+    if (descEl) descEl.textContent = node.desc;
+    if (pingEl) pingEl.textContent = node.ping;
+    if (elevEl) elevEl.textContent = node.elevation;
+    if (sectorEl) sectorEl.textContent = node.sector;
+
+    document.querySelectorAll(".geo-node-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.node === nodeKey);
+    });
+
+    updateAllClocks();
+    if (!silent) {
+        playUiSound("click");
+        showToast(`موقعیت نقشه به ${node.title} منتقل شد`);
+    }
+}
+
+document.querySelectorAll(".geo-node-btn").forEach(btn => {
+    btn.addEventListener("click", () => selectGeoNode(btn.dataset.node));
+});
+
+const mapStyleToggle = document.getElementById("map-style-toggle");
+const mapContainer = document.getElementById("map-container");
+if (mapStyleToggle && mapContainer) {
+    mapStyleToggle.addEventListener("click", () => {
+        const isDark = mapContainer.classList.toggle("dark-cyber-map");
+        mapStyleToggle.textContent = isDark ? "حالت روشن نقشه" : "حالت تاریک سایبری";
+        playUiSound("click");
+    });
+}
+
+/* =========================================
+   9. INTERACTIVE CLI TERMINAL (UPGRADED)
    ========================================= */
 const termOutput = document.getElementById("terminal-output");
 const termForm = document.getElementById("terminal-form");
 const termInput = document.getElementById("terminal-input");
+const cmdHistory = [];
+let historyIdx = -1;
 
 const cliResponses = {
-    help: "Available commands: <span class='term-accent'>whoami</span>, <span class='term-accent'>skills</span>, <span class='term-accent'>edu</span>, <span class='term-accent'>matrix</span>, <span class='term-accent'>clear</span>",
+    help: "Commands: whoami, skills, edu, projects, neofetch, locate <silicon|mashhad|tokyo|zurich>, matrix, game, theme <cyan|emerald|violet|gold>, clear",
     whoami: "Abolfazl Charkhtab — Computer Science Student @ Hakim Toos Institute. Focused on Modern Web & Algorithms.",
     skills: "[✓] HTML5 (92%)  [✓] CSS3/UI (90%)  [✓] Python (84%)  [✓] C++ (80%)",
     edu: "Associate Degree in Computer Engineering (1404 - Present) | Hakim Toos Institute.",
     projects: "01. AbolfazlOS Portfolio PWA | 02. Python & C++ Algorithms | 03. Student Portal System."
 };
 
+function appendTermLine(text, isMuted = false, isAccent = false) {
+    const div = document.createElement("div");
+    div.className = "term-line" + (isMuted ? " muted" : "") + (isAccent ? " term-accent" : "");
+    div.textContent = text;
+    termOutput.appendChild(div);
+}
+
 function runCliCommand(rawCmd) {
     if (!termOutput) return;
-    const cmd = rawCmd.trim().toLowerCase();
+    const trimmed = rawCmd.trim();
+    const cmd = trimmed.toLowerCase();
     if (!cmd) return;
 
+    cmdHistory.unshift(trimmed);
+    historyIdx = -1;
     playUiSound("click");
 
     if (cmd === "clear") {
@@ -376,22 +558,53 @@ function runCliCommand(rawCmd) {
 
     const cmdLine = document.createElement("div");
     cmdLine.className = "term-line";
-    cmdLine.innerHTML = `<span style="color:#4ade80">guest@abolfazl:~$</span> ${cmd}`;
+    const promptSpan = document.createElement("span");
+    promptSpan.style.color = "#4ade80";
+    promptSpan.textContent = "guest@abolfazl:~$ ";
+    cmdLine.appendChild(promptSpan);
+    cmdLine.appendChild(document.createTextNode(trimmed));
     termOutput.appendChild(cmdLine);
-
-    const resLine = document.createElement("div");
-    resLine.className = "term-line muted";
 
     if (cmd === "matrix") {
         toggleMatrixMode();
-        resLine.innerHTML = `Background visual mode switched to: <span class="term-accent">${canvasMode.toUpperCase()}</span>`;
+        appendTermLine(`Background visual mode switched to: ${canvasMode.toUpperCase()}`, true);
+    } else if (cmd === "game" || cmd === "play" || cmd === "snake") {
+        appendTermLine("Launching Cyber Arcade (Neon Snake)...", false, true);
+        document.getElementById("arcade")?.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => startSnakeGame(), 500);
+    } else if (cmd === "locate" || cmd.startsWith("locate ")) {
+        const target = cmd === "locate" ? "silicon" : cmd.replace("locate ", "").trim();
+        if (geoNodes[target]) {
+            selectGeoNode(target);
+            appendTermLine(`Geo-Radar locked on: ${geoNodes[target].coords}`, false, true);
+            document.getElementById("location")?.scrollIntoView({ behavior: "smooth" });
+        } else {
+            appendTermLine("Available nodes: silicon, mashhad, tokyo, zurich", true);
+        }
+    } else if (cmd === "neofetch") {
+        const res = `${window.screen.width}x${window.screen.height}`;
+        const theme = document.documentElement.getAttribute("data-theme") || "cyan";
+        const info = [
+            "   ___   ___   OS: AbolfazlOS v6.0 Spatial",
+            "  / _ | / _ \\  Host: Hakim Toos CS Node",
+            ` / __ |/ ___/  Resolution: ${res} | Geo: ${activeGeoKey.toUpperCase()}`,
+            `/_/ |_/_/      Theme: ${theme.toUpperCase()} | Arcade: Ready`
+        ].join("\n");
+        appendTermLine(info, false, true);
+    } else if (cmd.startsWith("theme ")) {
+        const targetTheme = cmd.replace("theme ", "").trim();
+        if (themeRgbMap[targetTheme]) {
+            applyTheme(targetTheme);
+            appendTermLine(`Theme switched to '${targetTheme}'.`, true);
+        } else {
+            appendTermLine("Available themes: cyan, emerald, violet, gold", true);
+        }
     } else if (cliResponses[cmd]) {
-        resLine.innerHTML = cliResponses[cmd];
+        appendTermLine(cliResponses[cmd], true);
     } else {
-        resLine.innerHTML = `Command not found: '${cmd}'. Type <span class="term-accent">help</span> for available commands.`;
+        appendTermLine(`Command not found: '${trimmed}'. Type 'help' for available commands.`, true);
     }
 
-    termOutput.appendChild(resLine);
     termOutput.scrollTop = termOutput.scrollHeight;
 }
 
@@ -401,6 +614,18 @@ if (termForm && termInput) {
         runCliCommand(termInput.value);
         termInput.value = "";
     });
+
+    termInput.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp" && cmdHistory.length) {
+            e.preventDefault();
+            historyIdx = Math.min(historyIdx + 1, cmdHistory.length - 1);
+            termInput.value = cmdHistory[historyIdx];
+        } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            historyIdx = Math.max(historyIdx - 1, -1);
+            termInput.value = historyIdx >= 0 ? cmdHistory[historyIdx] : "";
+        }
+    });
 }
 
 document.querySelectorAll("[data-cli-cmd]").forEach(btn => {
@@ -408,25 +633,34 @@ document.querySelectorAll("[data-cli-cmd]").forEach(btn => {
 });
 
 /* =========================================
-   9. TEHRAN CLOCK, COPY JSON & FPS MONITOR
+   10. LIVE CLOCKS, COPY JSON & FPS MONITOR
    ========================================= */
-function updateClock() {
-    const el = document.getElementById("live-clock");
-    if (!el) return;
+function formatZoneTime(tz) {
     try {
-        el.textContent = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Tehran",
+        return new Intl.DateTimeFormat("en-GB", {
+            timeZone: tz,
             hour: "2-digit",
             minute: "2-digit",
             second: "2-digit",
             hour12: false
         }).format(new Date());
     } catch (_) {
-        el.textContent = new Date().toLocaleTimeString("en-GB");
+        return new Date().toLocaleTimeString("en-GB");
     }
 }
-setInterval(updateClock, 1000);
-updateClock();
+
+function updateAllClocks() {
+    const tehranEl = document.getElementById("live-clock");
+    if (tehranEl) tehranEl.textContent = formatZoneTime("Asia/Tehran");
+
+    const geoTimeEl = document.getElementById("geo-local-time");
+    const activeNode = geoNodes[activeGeoKey];
+    if (geoTimeEl && activeNode) {
+        geoTimeEl.textContent = formatZoneTime(activeNode.tz);
+    }
+}
+setInterval(updateAllClocks, 1000);
+updateAllClocks();
 
 const copyJsonBtn = document.getElementById("copy-json-btn");
 if (copyJsonBtn) {
@@ -441,7 +675,6 @@ if (copyJsonBtn) {
     });
 }
 
-// Live FPS Telemetry
 (function initFpsMonitor() {
     const fpsEl = document.getElementById("fps-monitor");
     if (!fpsEl) return;
@@ -459,7 +692,317 @@ if (copyJsonBtn) {
 })();
 
 /* =========================================
-   10. SKILLS FILTER, SCROLL REVEAL & SPOTLIGHT
+   11. CYBER ARCADE MINI-GAME (NEON SNAKE)
+   ========================================= */
+const snakeStage = document.getElementById("snake-stage");
+const snakeCanvas = document.getElementById("snake-canvas");
+const snakeScoreEl = document.getElementById("snake-score");
+const snakeBestEl = document.getElementById("snake-best");
+const snakeOverlay = document.getElementById("snake-overlay");
+const snakeOverlayTitle = document.getElementById("snake-overlay-title");
+const snakeOverlaySub = document.getElementById("snake-overlay-sub");
+const snakeOverlayBtn = document.getElementById("snake-overlay-btn");
+const snakeStartBtn = document.getElementById("snake-start-btn");
+const snakePauseBtn = document.getElementById("snake-pause-btn");
+
+let snakeRunning = false;
+let snakePaused = false;
+let snakeLoopTimer = null;
+let snakeSpeedMs = 125;
+
+(function initCyberSnake() {
+    if (!snakeCanvas) return;
+    const ctx = snakeCanvas.getContext("2d");
+    const CELL = 20;
+    const COLS = snakeCanvas.width / CELL;
+    const ROWS = snakeCanvas.height / CELL;
+
+    let snake = [];
+    let dir = { x: 1, y: 0 };
+    let nextDir = { x: 1, y: 0 };
+    let food = { x: 15, y: 9 };
+    let score = 0;
+    let bestScore = 0;
+    let sparks = [];
+
+    try {
+        bestScore = parseInt(localStorage.getItem("abolfazl_snake_best") || "0", 10) || 0;
+    } catch (_) {}
+    if (snakeBestEl) snakeBestEl.textContent = bestScore;
+
+    function triggerStageFlash(cls) {
+        if (!snakeStage) return;
+        snakeStage.classList.remove("pulse-eat", "pulse-dead");
+        void snakeStage.offsetWidth;
+        snakeStage.classList.add(cls);
+        setTimeout(() => snakeStage.classList.remove(cls), 320);
+    }
+
+    function spawnFood() {
+        let valid = false;
+        while (!valid) {
+            food.x = Math.floor(Math.random() * COLS);
+            food.y = Math.floor(Math.random() * ROWS);
+            valid = !snake.some(seg => seg.x === food.x && seg.y === food.y);
+        }
+    }
+
+    function createBurst(gx, gy) {
+        const cx = gx * CELL + CELL / 2;
+        const cy = gy * CELL + CELL / 2;
+        for (let i = 0; i < 14; i++) {
+            const angle = (Math.PI * 2 * i) / 14;
+            const spd = 1.6 + Math.random() * 2.6;
+            sparks.push({
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * spd,
+                vy: Math.sin(angle) * spd,
+                life: 1
+            });
+        }
+    }
+
+    function drawBoard() {
+        const rgb = currentAccentRgb;
+        ctx.fillStyle = "#03060f";
+        ctx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+        ctx.strokeStyle = `rgba(${rgb}, 0.08)`;
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= snakeCanvas.width; x += CELL) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, snakeCanvas.height);
+            ctx.stroke();
+        }
+        for (let y = 0; y <= snakeCanvas.height; y += CELL) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(snakeCanvas.width, y);
+            ctx.stroke();
+        }
+
+        const fx = food.x * CELL + CELL / 2;
+        const fy = food.y * CELL + CELL / 2;
+        ctx.save();
+        ctx.shadowColor = `rgb(${rgb})`;
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(fx, fy, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `rgb(${rgb})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 9, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        snake.forEach((seg, idx) => {
+            const isHead = idx === 0;
+            const alpha = Math.max(0.35, 1 - idx * 0.03);
+            ctx.save();
+            if (isHead) {
+                ctx.shadowColor = `rgb(${rgb})`;
+                ctx.shadowBlur = 14;
+                ctx.fillStyle = "#ffffff";
+            } else {
+                ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+            }
+            const pad = isHead ? 1.5 : 2.5;
+            ctx.beginPath();
+            ctx.roundRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 5);
+            ctx.fill();
+            ctx.restore();
+        });
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.life -= 0.08;
+            if (s.life <= 0) {
+                sparks.splice(i, 1);
+                continue;
+            }
+            ctx.fillStyle = `rgba(${rgb}, ${s.life})`;
+            ctx.fillRect(s.x - 2, s.y - 2, 4, 4);
+        }
+    }
+
+    function endGame() {
+        snakeRunning = false;
+        clearInterval(snakeLoopTimer);
+        playUiSound("gameover");
+        triggerStageFlash("pulse-dead");
+        if (score > bestScore) {
+            bestScore = score;
+            if (snakeBestEl) snakeBestEl.textContent = bestScore;
+            try { localStorage.setItem("abolfazl_snake_best", String(bestScore)); } catch (_) {}
+        }
+        if (snakeOverlay && snakeOverlayTitle && snakeOverlaySub) {
+            snakeOverlayTitle.textContent = `پایان بازی! امتیاز شما: ${score}`;
+            snakeOverlaySub.textContent = score >= bestScore && score > 0
+                ? "تبریک! یک رکورد جدید ثبت کردید."
+                : "برای ثبت رکورد بالاتر دوباره تلاش کنید.";
+            snakeOverlay.classList.remove("hidden");
+        }
+    }
+
+    function step() {
+        if (!snakeRunning || snakePaused) return;
+        dir = nextDir;
+        const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+        const hitWall = head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS;
+        const hitSelf = snake.some(seg => seg.x === head.x && seg.y === head.y);
+        if (hitWall || hitSelf) {
+            endGame();
+            return;
+        }
+
+        snake.unshift(head);
+
+        if (head.x === food.x && head.y === food.y) {
+            score += 10;
+            if (snakeScoreEl) snakeScoreEl.textContent = score;
+            if (score > bestScore) {
+                bestScore = score;
+                if (snakeBestEl) snakeBestEl.textContent = bestScore;
+            }
+            playUiSound("eat");
+            triggerStageFlash("pulse-eat");
+            createBurst(food.x, food.y);
+            spawnFood();
+        } else {
+            snake.pop();
+        }
+
+        drawBoard();
+    }
+
+    window.startSnakeGame = function () {
+        snake = [
+            { x: 8, y: 9 },
+            { x: 7, y: 9 },
+            { x: 6, y: 9 }
+        ];
+        dir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        score = 0;
+        sparks = [];
+        if (snakeScoreEl) snakeScoreEl.textContent = "0";
+        spawnFood();
+        snakeRunning = true;
+        snakePaused = false;
+        if (snakeOverlay) snakeOverlay.classList.add("hidden");
+        playUiSound("click");
+        drawBoard();
+        clearInterval(snakeLoopTimer);
+        snakeLoopTimer = setInterval(step, snakeSpeedMs);
+    };
+
+    function setDirection(newDir) {
+        if (!snakeRunning || snakePaused) return;
+        if (newDir === "UP" && dir.y !== 1) nextDir = { x: 0, y: -1 };
+        if (newDir === "DOWN" && dir.y !== -1) nextDir = { x: 0, y: 1 };
+        if (newDir === "LEFT" && dir.x !== 1) nextDir = { x: -1, y: 0 };
+        if (newDir === "RIGHT" && dir.x !== -1) nextDir = { x: 1, y: 0 };
+    }
+
+    function togglePause() {
+        if (!snakeRunning) return;
+        snakePaused = !snakePaused;
+        playUiSound("click");
+        if (snakeOverlay && snakeOverlayTitle && snakeOverlaySub) {
+            if (snakePaused) {
+                snakeOverlayTitle.textContent = "بازی متوقف شد";
+                snakeOverlaySub.textContent = "برای ادامه روی دکمه زیر یا کلید Space بزنید.";
+                snakeOverlayBtn.querySelector("span").textContent = "ادامه بازی";
+                snakeOverlay.classList.remove("hidden");
+            } else {
+                snakeOverlayBtn.querySelector("span").textContent = "شروع بازی";
+                snakeOverlay.classList.add("hidden");
+            }
+        }
+    }
+
+    if (snakeOverlayBtn) {
+        snakeOverlayBtn.addEventListener("click", () => {
+            if (snakePaused) {
+                togglePause();
+            } else {
+                snakeOverlayBtn.querySelector("span").textContent = "شروع بازی";
+                window.startSnakeGame();
+            }
+        });
+    }
+
+    if (snakeStartBtn) {
+        snakeStartBtn.addEventListener("click", () => {
+            if (snakeOverlayBtn) snakeOverlayBtn.querySelector("span").textContent = "شروع بازی";
+            window.startSnakeGame();
+        });
+    }
+
+    if (snakePauseBtn) {
+        snakePauseBtn.addEventListener("click", togglePause);
+    }
+
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            snakeSpeedMs = parseInt(btn.dataset.speed, 10) || 125;
+            playUiSound("click");
+            if (snakeRunning && !snakePaused) {
+                clearInterval(snakeLoopTimer);
+                snakeLoopTimer = setInterval(step, snakeSpeedMs);
+            }
+        });
+    });
+
+    document.querySelectorAll(".dpad-btn").forEach(btn => {
+        btn.addEventListener("click", () => setDirection(btn.dataset.dir));
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    snakeCanvas.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    snakeCanvas.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
+        if (Math.abs(dx) > Math.abs(dy)) {
+            setDirection(dx > 0 ? "RIGHT" : "LEFT");
+        } else {
+            setDirection(dy > 0 ? "DOWN" : "UP");
+        }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+        if (!snakeRunning) return;
+        const key = e.key.toLowerCase();
+        if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) {
+            e.preventDefault();
+        }
+        if (key === "arrowup" || key === "w") setDirection("UP");
+        else if (key === "arrowdown" || key === "s") setDirection("DOWN");
+        else if (key === "arrowleft" || key === "a") setDirection("LEFT");
+        else if (key === "arrowright" || key === "d") setDirection("RIGHT");
+        else if (key === " ") togglePause();
+    });
+
+    snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
+    drawBoard();
+})();
+
+/* =========================================
+   12. SKILLS FILTER, SCROLL REVEAL & SPOTLIGHT
    ========================================= */
 document.querySelectorAll(".filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -521,7 +1064,7 @@ const revealObserver = new IntersectionObserver((entries) => {
             }, 30);
         });
     });
-}, { threshold: 0.14 });
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
@@ -534,7 +1077,7 @@ document.querySelectorAll(".spotlight-card").forEach(card => {
 });
 
 /* =========================================
-   11. PROJECT MODAL & COMMAND PALETTE (CTRL+K)
+   13. PROJECT MODAL & COMMAND PALETTE (CTRL+K)
    ========================================= */
 const projectModal = document.getElementById("project-modal");
 const modalClose = document.getElementById("modal-close");
@@ -599,6 +1142,7 @@ document.addEventListener("keydown", (e) => {
     } else if (e.key === "Escape") {
         closeCmdPalette();
         projectModal?.classList.remove("open");
+        lightboxModal?.classList.remove("open");
     }
 });
 
@@ -629,7 +1173,7 @@ cmdItems.forEach(item => {
 });
 
 /* =========================================
-   12. STUDENT FORM PROGRESS & VALIDATION
+   14. STUDENT FORM PROGRESS & VALIDATION
    ========================================= */
 const studentForm = document.getElementById("student-form");
 const ncInput = document.getElementById("nationalcode");
@@ -637,15 +1181,22 @@ const ncStatus = document.getElementById("nc-status");
 const formProgressFill = document.getElementById("form-progress-fill");
 const formProgressText = document.getElementById("form-progress-text");
 
+function toEnglishDigits(str) {
+    return str
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+
 function updateFormProgress() {
     if (!studentForm || !formProgressFill || !formProgressText) return;
-    const requiredFields = ["firstname", "lastname", "nationalcode", "studentid"];
     let filled = 0;
 
-    requiredFields.forEach(id => {
+    ["firstname", "lastname", "studentid"].forEach(id => {
         const el = document.getElementById(id);
         if (el && el.value.trim().length > 0) filled++;
     });
+
+    if (ncInput && ncInput.value.trim().length === 10) filled++;
 
     const genderChecked = studentForm.querySelector('input[name="gender"]:checked');
     if (genderChecked) filled++;
@@ -657,7 +1208,7 @@ function updateFormProgress() {
 
 if (ncInput && ncStatus) {
     ncInput.addEventListener("input", () => {
-        ncInput.value = ncInput.value.replace(/\D/g, "").slice(0, 10);
+        ncInput.value = toEnglishDigits(ncInput.value).replace(/\D/g, "").slice(0, 10);
         const len = ncInput.value.length;
         ncStatus.textContent = `${len} / 10`;
         ncStatus.classList.toggle("valid", len === 10);
