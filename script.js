@@ -79,7 +79,7 @@ function showToast(message) {
         item.style.transform = "translateY(-8px)";
         item.style.transition = "0.28s ease";
         setTimeout(() => item.remove(), 280);
-    }, 2600);
+    }, 2800);
 }
 
 /* =========================================
@@ -375,6 +375,18 @@ const lightboxImg = document.getElementById("lightbox-img");
 const lightboxTitle = document.getElementById("lightbox-title");
 const lightboxDesc = document.getElementById("lightbox-desc");
 
+function openModal(modal) {
+    if (!modal) return;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+}
+
 slides.forEach(slide => {
     slide.addEventListener("click", () => {
         if (!lightboxModal) return;
@@ -382,14 +394,14 @@ slides.forEach(slide => {
         lightboxImg.src = slide.dataset.fullSrc || "";
         lightboxTitle.textContent = slide.dataset.fullTitle || "";
         lightboxDesc.textContent = slide.dataset.fullDesc || "";
-        lightboxModal.classList.add("open");
+        openModal(lightboxModal);
     });
 });
 
 if (lightboxClose && lightboxModal) {
-    lightboxClose.addEventListener("click", () => lightboxModal.classList.remove("open"));
+    lightboxClose.addEventListener("click", () => closeModal(lightboxModal));
     lightboxModal.addEventListener("click", (e) => {
-        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+        if (e.target === lightboxModal) closeModal(lightboxModal);
     });
 }
 
@@ -518,7 +530,7 @@ if (mapStyleToggle && mapContainer) {
 }
 
 /* =========================================
-   9. INTERACTIVE CLI TERMINAL (UPGRADED)
+   9. INTERACTIVE CLI TERMINAL (SECURE)
    ========================================= */
 const termOutput = document.getElementById("terminal-output");
 const termForm = document.getElementById("terminal-form");
@@ -585,7 +597,7 @@ function runCliCommand(rawCmd) {
         const res = `${window.screen.width}x${window.screen.height}`;
         const theme = document.documentElement.getAttribute("data-theme") || "cyan";
         const info = [
-            "   ___   ___   OS: AbolfazlOS v6.0 Spatial",
+            "   ___   ___   OS: AbolfazlOS v7.0 Spatial",
             "  / _ | / _ \\  Host: Hakim Toos CS Node",
             ` / __ |/ ___/  Resolution: ${res} | Geo: ${activeGeoKey.toUpperCase()}`,
             `/_/ |_/_/      Theme: ${theme.toUpperCase()} | Arcade: Ready`
@@ -1082,28 +1094,36 @@ document.querySelectorAll(".spotlight-card").forEach(card => {
 const projectModal = document.getElementById("project-modal");
 const modalClose = document.getElementById("modal-close");
 
-document.querySelectorAll(".project-card").forEach(card => {
-    card.addEventListener("click", () => {
-        playUiSound("click");
-        document.getElementById("modal-title").textContent = card.dataset.projectTitle;
-        document.getElementById("modal-role").textContent = card.dataset.projectRole;
-        document.getElementById("modal-desc").textContent = card.dataset.projectDesc;
+function showProjectDetails(card) {
+    playUiSound("click");
+    document.getElementById("modal-title").textContent = card.dataset.projectTitle;
+    document.getElementById("modal-role").textContent = card.dataset.projectRole;
+    document.getElementById("modal-desc").textContent = card.dataset.projectDesc;
 
-        const tagsBox = document.getElementById("modal-tags");
-        tagsBox.innerHTML = "";
-        (card.dataset.projectStack || "").split(",").forEach(tag => {
-            const span = document.createElement("span");
-            span.textContent = tag.trim();
-            tagsBox.appendChild(span);
-        });
-        projectModal.classList.add("open");
+    const tagsBox = document.getElementById("modal-tags");
+    tagsBox.innerHTML = "";
+    (card.dataset.projectStack || "").split(",").forEach(tag => {
+        const span = document.createElement("span");
+        span.textContent = tag.trim();
+        tagsBox.appendChild(span);
+    });
+    openModal(projectModal);
+}
+
+document.querySelectorAll(".project-card").forEach(card => {
+    card.addEventListener("click", () => showProjectDetails(card));
+    card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            showProjectDetails(card);
+        }
     });
 });
 
 if (modalClose && projectModal) {
-    modalClose.addEventListener("click", () => projectModal.classList.remove("open"));
+    modalClose.addEventListener("click", () => closeModal(projectModal));
     projectModal.addEventListener("click", (e) => {
-        if (e.target === projectModal) projectModal.classList.remove("open");
+        if (e.target === projectModal) closeModal(projectModal);
     });
 }
 
@@ -1117,7 +1137,7 @@ const cmdItems = document.querySelectorAll(".cmd-item");
 function openCmdPalette() {
     if (!cmdModal) return;
     playUiSound("click");
-    cmdModal.classList.add("open");
+    openModal(cmdModal);
     if (cmdInput) {
         cmdInput.value = "";
         cmdItems.forEach(i => i.style.display = "flex");
@@ -1126,7 +1146,7 @@ function openCmdPalette() {
 }
 
 function closeCmdPalette() {
-    if (cmdModal) cmdModal.classList.remove("open");
+    closeModal(cmdModal);
 }
 
 if (cmdOpenBtn) cmdOpenBtn.addEventListener("click", openCmdPalette);
@@ -1141,8 +1161,8 @@ document.addEventListener("keydown", (e) => {
         cmdModal?.classList.contains("open") ? closeCmdPalette() : openCmdPalette();
     } else if (e.key === "Escape") {
         closeCmdPalette();
-        projectModal?.classList.remove("open");
-        lightboxModal?.classList.remove("open");
+        closeModal(projectModal);
+        closeModal(lightboxModal);
     }
 });
 
@@ -1173,7 +1193,7 @@ cmdItems.forEach(item => {
 });
 
 /* =========================================
-   14. STUDENT FORM PROGRESS & VALIDATION
+   14. STUDENT FORM PROGRESS, VALIDATION & WEB3FORMS AJAX
    ========================================= */
 const studentForm = document.getElementById("student-form");
 const ncInput = document.getElementById("nationalcode");
@@ -1226,6 +1246,40 @@ if (studentForm) {
                 ncStatus.classList.remove("valid");
             }
         }, 20);
+    });
+
+    studentForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const submitBtn = studentForm.querySelector(".submit-btn");
+        const submitSpan = submitBtn?.querySelector("span");
+        const formData = new FormData(studentForm);
+        formData.set("access_key", "51a5faf8-d987-41eb-af73-dd6f7324eb34");
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitSpan) submitSpan.textContent = "در حال ارسال اطلاعات...";
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Accept": "application/json" },
+                body: formData
+            });
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                playUiSound("success");
+                showToast("اطلاعات دانشجو با موفقیت ثبت و ارسال شد!");
+                studentForm.reset();
+            } else {
+                showToast("خطا در ارسال فرم: " + (result.message || "مجدداً تلاش کنید."));
+            }
+        } catch (_) {
+            showToast("ارتباط با سرور برقرار نشد! اتصال اینترنت را بررسی کنید.");
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitSpan) submitSpan.textContent = "ثبت اطلاعات";
+        }
     });
 }
 
