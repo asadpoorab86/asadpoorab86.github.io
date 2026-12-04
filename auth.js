@@ -1,8 +1,11 @@
-/* ============================= */
-/* Website Password & Boot Auth  */
-/* ============================= */
+/* =========================================
+   Website Dual-Key Password & Boot Auth
+   1234 -> Main Portfolio
+   5678 -> Secret Cyber Casino Lounge
+   ========================================= */
 
 const WEBSITE_PASSWORD = "1234";
+const CASINO_PASSWORD = "5678";
 const SESSION_KEY = "abolfazl_authenticated";
 
 const loginScreen = document.getElementById("login-screen");
@@ -26,8 +29,10 @@ loginForm.addEventListener("submit", function (event) {
 
     const passwordInput = document.getElementById("login-password");
     const errorMessage = document.getElementById("login-error");
+    const enteredCode = passwordInput.value.trim();
 
-    if (passwordInput.value === WEBSITE_PASSWORD) {
+    if (enteredCode === WEBSITE_PASSWORD || enteredCode === CASINO_PASSWORD) {
+        const isCasinoRoute = (enteredCode === CASINO_PASSWORD);
         sessionStorage.setItem(SESSION_KEY, "true");
         errorMessage.textContent = "";
         passwordInput.value = "";
@@ -38,11 +43,17 @@ loginForm.addEventListener("submit", function (event) {
             loginFormView.hidden = true;
             bootSequenceView.hidden = false;
 
-            const steps = [
-                { p: "35%", text: "Verifying Cryptographic Key..." },
-                { p: "75%", text: "Mounting Geo-Radar, CLI & Arcade Modules..." },
-                { p: "100%", text: "Access Granted. Welcome Abolfazl!" }
-            ];
+            const steps = isCasinoRoute
+                ? [
+                    { p: "35%", text: "Verifying VIP Override Key..." },
+                    { p: "75%", text: "Unlocking Secret Cyber Casino Lounge..." },
+                    { p: "100%", text: "Redirecting to VIP Arena..." }
+                ]
+                : [
+                    { p: "35%", text: "Verifying Cryptographic Key..." },
+                    { p: "75%", text: "Mounting Geo-Radar, CLI & Arcade Modules..." },
+                    { p: "100%", text: "Access Granted. Welcome Abolfazl!" }
+                ];
 
             steps.forEach((step, idx) => {
                 setTimeout(() => {
@@ -52,6 +63,11 @@ loginForm.addEventListener("submit", function (event) {
             });
 
             setTimeout(() => {
+                if (isCasinoRoute) {
+                    window.location.href = "casino.html";
+                    return;
+                }
+
                 loginScreen.classList.add("hide");
                 setTimeout(() => {
                     loginScreen.style.display = "none";
@@ -62,7 +78,11 @@ loginForm.addEventListener("submit", function (event) {
                 }, 420);
             }, 950);
         } else {
-            document.body.classList.add("authenticated");
+            if (isCasinoRoute) {
+                window.location.href = "casino.html";
+            } else {
+                document.body.classList.add("authenticated");
+            }
         }
     } else {
         errorMessage.textContent = "رمز عبور اشتباه است! مجدداً تلاش کنید.";
