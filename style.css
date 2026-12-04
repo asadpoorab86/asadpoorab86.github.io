@@ -1355,6 +1355,7 @@ header {
 /* Projects */
 .projects-grid { grid-template-columns: repeat(3, 1fr); }
 .project-card { padding: 0; cursor: pointer; }
+.project-card:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
 
 .project-cover {
     height: 140px;
@@ -1955,6 +1956,7 @@ header {
 }
 
 .submit-btn { background: var(--accent-gradient); color: #02040a; flex: 2; }
+.submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 .reset-btn {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-secondary);
