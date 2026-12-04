@@ -1,5 +1,5 @@
 /* ============================= */
-/* Website Password Protection */
+/* Website Password & Boot Auth  */
 /* ============================= */
 
 const WEBSITE_PASSWORD = "1234";
@@ -7,6 +7,10 @@ const SESSION_KEY = "abolfazl_authenticated";
 
 const loginScreen = document.getElementById("login-screen");
 const loginCard = document.getElementById("login-card");
+const loginFormView = document.getElementById("login-form-view");
+const bootSequenceView = document.getElementById("boot-sequence-view");
+const bootLog = document.getElementById("boot-log");
+const bootBarFill = document.getElementById("boot-bar-fill");
 
 if (sessionStorage.getItem(SESSION_KEY) === "true") {
     document.body.classList.add("authenticated");
@@ -26,21 +30,40 @@ loginForm.addEventListener("submit", function (event) {
     if (passwordInput.value === WEBSITE_PASSWORD) {
         sessionStorage.setItem(SESSION_KEY, "true");
         errorMessage.textContent = "";
+        passwordInput.value = "";
 
-        if (loginScreen) {
-            loginScreen.classList.add("hide");
+        if (typeof playUiSound === "function") playUiSound("success");
+
+        if (loginFormView && bootSequenceView && loginScreen) {
+            loginFormView.hidden = true;
+            bootSequenceView.hidden = false;
+
+            const steps = [
+                { p: "35%", text: "Verifying Cryptographic Key..." },
+                { p: "75%", text: "Mounting Spatial Glass & CLI Modules..." },
+                { p: "100%", text: "Access Granted. Welcome Abolfazl!" }
+            ];
+
+            steps.forEach((step, idx) => {
+                setTimeout(() => {
+                    if (bootBarFill) bootBarFill.style.width = step.p;
+                    if (bootLog) bootLog.textContent = step.text;
+                }, idx * 280);
+            });
+
             setTimeout(() => {
-                loginScreen.style.display = "none";
-                document.body.classList.add("authenticated");
-                if (typeof showToast === "function") {
-                    showToast("خوش آمدید، ابوالفضل!");
-                }
-            }, 420);
+                loginScreen.classList.add("hide");
+                setTimeout(() => {
+                    loginScreen.style.display = "none";
+                    loginFormView.hidden = false;
+                    bootSequenceView.hidden = true;
+                    if (bootBarFill) bootBarFill.style.width = "0%";
+                    document.body.classList.add("authenticated");
+                }, 420);
+            }, 950);
         } else {
             document.body.classList.add("authenticated");
         }
-
-        passwordInput.value = "";
     } else {
         errorMessage.textContent = "رمز عبور اشتباه است! مجدداً تلاش کنید.";
         if (loginCard) {
@@ -64,7 +87,7 @@ document.getElementById("toggle-password").addEventListener("click", function ()
     }
 });
 
-// دکمه قفل کردن صفحه در هدر (برای نمایش صفحه ورود هنگام ارائه)
+// دکمه قفل کردن صفحه در هدر
 const lockSiteBtn = document.getElementById("lock-site-btn");
 if (lockSiteBtn) {
     lockSiteBtn.addEventListener("click", () => {
