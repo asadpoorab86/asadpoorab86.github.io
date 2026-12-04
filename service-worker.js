@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abolfazl-pwa-v2';
+const CACHE_NAME = 'abolfazl-pwa-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,15 +6,13 @@ const CORE_ASSETS = [
   './script.js',
   './manifest.json',
   './icons/icon-192.png',
-  './icons/icon-512.png'
-  './auth.js',
+  './icons/icon-512.png',
+  './auth.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Cache core files individually so one unavailable optional file cannot
-    // prevent the service worker from installing.
     await Promise.all(CORE_ASSETS.map((asset) => cache.add(asset).catch(() => undefined)));
     await self.skipWaiting();
   })());
@@ -33,7 +31,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // For page navigation, prefer fresh content and fall back to the cached home page offline.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
@@ -50,7 +47,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache same-origin static assets as they are requested; use cache when offline.
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
