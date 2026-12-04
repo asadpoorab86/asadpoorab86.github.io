@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <title>ابوالفضل چرخ‌تاب | Abolfazl Charkhtab</title>
+    <title>ابوالفضل چرخ‌تاب | Abolfazl.os</title>
 
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -58,13 +58,13 @@
     <div id="toast-box" class="toast-box" aria-live="polite"></div>
 
     <!-- ============================= -->
-    <!-- LOGIN & DECRYPTION GATEWAY -->
+    <!-- LOGIN & DECRYPTION GATEWAY    -->
     <!-- ============================= -->
     <div id="login-screen">
         <div class="login-card tilt-element" id="login-card">
             <div class="login-top-bar mono">
                 <span class="status-led"></span>
-                <span>ABOLFAZL.OS // SECURE NODE</span>
+                <span>ABOLFAZL.OS // SECURE NODE v6.0</span>
             </div>
 
             <!-- Standard Login Form View -->
@@ -123,7 +123,7 @@
     </div>
 
     <!-- ============================= -->
-    <!-- MAIN PROTECTED APPLICATION -->
+    <!-- MAIN PROTECTED APPLICATION    -->
     <!-- ============================= -->
     <div id="protected-site">
 
@@ -150,8 +150,9 @@
                     <li><a href="#gallery" class="nav-link">گالری</a></li>
                     <li><a href="#about" class="nav-link">درباره من</a></li>
                     <li><a href="#skills" class="nav-link">مهارت‌ها</a></li>
-                    <li><a href="#education" class="nav-link">تحصیلات</a></li>
                     <li><a href="#projects" class="nav-link">پروژه‌ها</a></li>
+                    <li><a href="#location" class="nav-link">لوکیشن</a></li>
+                    <li><a href="#arcade" class="nav-link">مینی‌گیم</a></li>
                     <li><a href="#contact" class="nav-link">ثبت اطلاعات</a></li>
                 </ul>
 
@@ -194,7 +195,7 @@
         </header>
 
         <!-- ============================= -->
-        <!-- HERO SECTION -->
+        <!-- HERO SECTION                  -->
         <!-- ============================= -->
         <section class="hero" id="home">
             <div class="hero-content reveal">
@@ -222,8 +223,8 @@
                             <polyline points="12 19 5 12 12 5"></polyline>
                         </svg>
                     </a>
-                    <a href="#about" class="btn btn-secondary magnetic-btn">
-                        <span>اجرای ترمینال تعاملی</span>
+                    <a href="#location" class="btn btn-secondary magnetic-btn">
+                        <span>رادار موقعیت و نقشه</span>
                     </a>
                 </div>
 
@@ -275,26 +276,26 @@
                 <span>INTERACTIVE JAVASCRIPT ENGINE</span> ✦
                 <span>PYTHON ALGORITHMS</span> ✦
                 <span>C++ DATA STRUCTURES</span> ✦
+                <span>GEO-RADAR &amp; SATELLITE TELEMETRY</span> ✦
                 <span>PROGRESSIVE WEB APP (PWA)</span> ✦
-                <span>RESPONSIVE DESIGN SYSTEM</span> ✦
                 <span>HTML5 SEMANTIC ARCHITECTURE</span> ✦
                 <span>MODERN CSS3 &amp; GLASSMORPHISM</span> ✦
                 <span>INTERACTIVE JAVASCRIPT ENGINE</span> ✦
                 <span>PYTHON ALGORITHMS</span> ✦
                 <span>C++ DATA STRUCTURES</span> ✦
+                <span>GEO-RADAR &amp; SATELLITE TELEMETRY</span> ✦
                 <span>PROGRESSIVE WEB APP (PWA)</span> ✦
-                <span>RESPONSIVE DESIGN SYSTEM</span> ✦
             </div>
         </div>
 
         <!-- ============================= -->
-        <!-- CINEMATIC GALLERY SHOWCASE -->
+        <!-- CINEMATIC GALLERY SHOWCASE    -->
         <!-- ============================= -->
         <section class="section" id="gallery">
             <div class="section-header reveal">
                 <span class="section-tag mono">01 // VISUAL ARCHIVE</span>
                 <h2 class="section-title">گالری تصاویر و مستندات</h2>
-                <p class="section-subtitle">مجموعه‌ای منتخب از تصاویر، فضای کدنویسی و فعالیت‌های علمی من</p>
+                <p class="section-subtitle">مجموعه‌ای منتخب از تصاویر و مستندات (برای بزرگ‌نمایی روی تصویر کلیک کنید)</p>
             </div>
 
             <div class="slider-wrapper reveal" id="slider-container">
@@ -303,7 +304,7 @@
                 </div>
 
                 <div class="slides">
-                    <div class="slide active">
+                    <div class="slide active" data-full-src="images/slide1.jpg" data-full-title="تصویر اول" data-full-desc="توضیحی درباره تصویر اول و دستاوردهای مرتبط">
                         <img src="images/slide1.jpg" alt="تصویر اول">
                         <div class="slide-caption">
                             <span class="slide-badge mono">ARCHIVE 01 / 04</span>
@@ -312,7 +313,7 @@
                         </div>
                     </div>
 
-                    <div class="slide">
+                    <div class="slide" data-full-src="images/slide2.jpg" data-full-title="تصویر دوم" data-full-desc="توضیحی درباره تصویر دوم و فعالیت‌های دانشگاهی">
                         <img src="images/slide2.jpg" alt="تصویر دوم">
                         <div class="slide-caption">
                             <span class="slide-badge mono">ARCHIVE 02 / 04</span>
@@ -321,7 +322,7 @@
                         </div>
                     </div>
 
-                    <div class="slide">
+                    <div class="slide" data-full-src="images/slide3.jpg" data-full-title="تصویر سوم" data-full-desc="توضیحی درباره تصویر سوم و پروژه‌های برنامه‌نویسی">
                         <img src="images/slide3.jpg" alt="تصویر سوم">
                         <div class="slide-caption">
                             <span class="slide-badge mono">ARCHIVE 03 / 04</span>
@@ -330,7 +331,7 @@
                         </div>
                     </div>
 
-                    <div class="slide">
+                    <div class="slide" data-full-src="images/slide4.jpg" data-full-title="تصویر چهارم" data-full-desc="توضیحی درباره تصویر چهارم و مسیر یادگیری">
                         <img src="images/slide4.jpg" alt="تصویر چهارم">
                         <div class="slide-caption">
                             <span class="slide-badge mono">ARCHIVE 04 / 04</span>
@@ -365,9 +366,9 @@
         </section>
 
         <!-- ============================= -->
-        <!-- BENTO GRID & INTERACTIVE CLI -->
+        <!-- BENTO GRID & INTERACTIVE CLI  -->
         <!-- ============================= -->
-        <section class="section" id="about">
+        <section class="section alt-section" id="about">
             <div class="section-header reveal">
                 <span class="section-tag mono">02 // IDENTITY &amp; INTERACTIVE CLI</span>
                 <h2 class="section-title">درباره من و ترمینال سیستم</h2>
@@ -389,7 +390,7 @@
 
                 <!-- Live Tehran Clock & Location -->
                 <div class="bento-card bento-clock spotlight-card">
-                    <div class="bento-label mono">02 // TELEMETRY</div>
+                    <div class="bento-label mono">02 // LOCAL TELEMETRY</div>
                     <div class="clock-display mono" id="live-clock">--:--:--</div>
                     <p class="clock-sub">ایران • مشهد (موسسه حکیم طوس)</p>
                     <div class="status-badge-row mono">
@@ -409,15 +410,16 @@
                         <span class="win-title mono">abolfazl@hakim-toos: ~ (Interactive Terminal)</span>
                         <div class="cli-quick-pills mono">
                             <button type="button" data-cli-cmd="help">help</button>
-                            <button type="button" data-cli-cmd="whoami">whoami</button>
-                            <button type="button" data-cli-cmd="skills">skills</button>
+                            <button type="button" data-cli-cmd="neofetch">neofetch</button>
+                            <button type="button" data-cli-cmd="locate">locate</button>
                             <button type="button" data-cli-cmd="matrix">matrix</button>
+                            <button type="button" data-cli-cmd="game">game</button>
                             <button type="button" data-cli-cmd="clear">clear</button>
                         </div>
                     </div>
 
                     <div class="terminal-body mono" id="terminal-output">
-                        <div class="term-line muted">Welcome to AbolfazlOS v5.0 CLI. Type <span class="term-accent">'help'</span> or click a command above.</div>
+                        <div class="term-line muted">Welcome to AbolfazlOS v6.0 CLI. Type <span class="term-accent">'help'</span> or click a command above.</div>
                     </div>
 
                     <form class="terminal-input-row mono" id="terminal-form">
@@ -425,7 +427,7 @@
                         <input
                             type="text"
                             id="terminal-input"
-                            placeholder="Enter command (help, whoami, skills, matrix)..."
+                            placeholder="Try: help, neofetch, locate tokyo, matrix, game..."
                             autocomplete="off"
                             spellcheck="false"
                         >
@@ -444,16 +446,17 @@
   <span class="code-key">"institute"</span>: <span class="code-str">"Hakim Toos"</span>,
   <span class="code-key">"entryYear"</span>: <span class="code-num">1404</span>,
   <span class="code-key">"stack"</span>: [<span class="code-str">"HTML5"</span>, <span class="code-str">"CSS3"</span>, <span class="code-str">"Python"</span>, <span class="code-str">"C++"</span>],
-  <span class="code-key">"pwaReady"</span>: <span class="code-bool">true</span>
+  <span class="code-key">"geoRadar"</span>: <span class="code-bool">true</span>,
+  <span class="code-key">"arcadeModule"</span>: <span class="code-bool">true</span>
 }</code></pre>
                 </div>
             </div>
         </section>
 
         <!-- ============================= -->
-        <!-- SKILLS MATRIX SECTION -->
+        <!-- SKILLS MATRIX SECTION         -->
         <!-- ============================= -->
-        <section class="section alt-section" id="skills">
+        <section class="section" id="skills">
             <div class="section-header reveal">
                 <span class="section-tag mono">03 // TECHNICAL MATRIX</span>
                 <h2 class="section-title">مهارت‌ها و تکنولوژی‌ها</h2>
@@ -510,9 +513,9 @@
         </section>
 
         <!-- ============================= -->
-        <!-- EDUCATION TIMELINE -->
+        <!-- EDUCATION TIMELINE            -->
         <!-- ============================= -->
-        <section class="section" id="education">
+        <section class="section alt-section" id="education">
             <div class="section-header reveal">
                 <span class="section-tag mono">04 // ACADEMIC PATH</span>
                 <h2 class="section-title">سوابق تحصیلی</h2>
@@ -546,9 +549,9 @@
         </section>
 
         <!-- ============================= -->
-        <!-- PROJECTS SECTION -->
+        <!-- PROJECTS SECTION              -->
         <!-- ============================= -->
-        <section class="section alt-section" id="projects">
+        <section class="section" id="projects">
             <div class="section-header reveal">
                 <span class="section-tag mono">05 // SELECTED WORKS</span>
                 <h2 class="section-title">پروژه‌های منتخب</h2>
@@ -560,8 +563,8 @@
                     class="card project-card spotlight-card tilt-element reveal"
                     data-project-title="وب‌سایت پورتفولیو و سیستم‌عامل تعاملی PWA"
                     data-project-role="طراح UI/UX و توسعه‌دهنده فرانت‌اند"
-                    data-project-desc="طراحی و پیاده‌سازی پورتفولیو تعاملی با معماری Spatial Glass، ترمینال زنده CLI، پالت دستورات سریع، افکت‌های صوتی Web Audio، قابلیت نصب به‌صورت PWA و سازگاری کامل با اپلیکیشن موبایل."
-                    data-project-stack="HTML5, CSS3, Vanilla JS, Web Audio API, PWA"
+                    data-project-desc="طراحی و پیاده‌سازی پورتفولیو تعاملی با معماری Spatial Glass، رادار موقعیت مکانی، ترمینال زنده CLI، مینی‌گیم سایبری داخلی، پالت دستورات سریع و قابلیت نصب به‌صورت PWA."
+                    data-project-stack="HTML5, CSS3, Vanilla JS, Canvas 2D, Google Maps"
                 >
                     <div class="project-cover cover-1">
                         <span class="project-index mono">01</span>
@@ -573,7 +576,7 @@
                             <span class="project-more">بررسی معماری ←</span>
                         </div>
                         <h3>پروژه طراحی وب</h3>
-                        <p>پورتفولیو تعاملی با ترمینال زنده، انیمیشن‌های سه‌بعدی و معماری PWA.</p>
+                        <p>پورتفولیو تعاملی با ترمینال زنده، رادار نقشه و معماری PWA.</p>
                         <div class="tech-tags mono">
                             <span>HTML5</span>
                             <span>CSS3</span>
@@ -637,11 +640,177 @@
         </section>
 
         <!-- ============================= -->
-        <!-- STUDENT REGISTRATION PORTAL -->
+        <!-- GLOBAL GEO-RADAR & MAP HUB    -->
         <!-- ============================= -->
-        <section class="section contact-section" id="contact">
+        <section class="section alt-section" id="location">
             <div class="section-header reveal">
-                <span class="section-tag mono">06 // STUDENT PORTAL</span>
+                <span class="section-tag mono">06 // GLOBAL GEO-RADAR &amp; SATELLITE MAP</span>
+                <h2 class="section-title">رادار موقعیت مکانی و نقشه تعاملی</h2>
+                <p class="section-subtitle">مشاهده زنده مختصات سیلیکون ولی و جابه‌جایی سریع بین پایگاه‌های فناوری جهان</p>
+            </div>
+
+            <div class="geo-wrapper spotlight-card reveal">
+                <!-- Left/Right Map Viewport -->
+                <div class="geo-map-frame">
+                    <div class="geo-hud-top mono">
+                        <span class="geo-live-tag"><i class="pulse-dot"></i> SATELLITE LINK ACTIVE</span>
+                        <button type="button" id="map-style-toggle" class="map-mode-btn mono">
+                            حالت روشن نقشه
+                        </button>
+                    </div>
+
+                    <div class="map-embed-container dark-cyber-map" id="map-container">
+                        <iframe
+                            id="google-map-frame"
+                            title="نقشه تعاملی موقعیت مکانی"
+                            src="https://maps.google.com/maps?q=37.3875,-122.0575&hl=fa&z=12&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+
+                    <div class="geo-hud-bottom mono">
+                        <span id="geo-coords-readout">37.3875° N, 122.0575° W</span>
+                        <a
+                            id="geo-external-link"
+                            href="https://www.google.com/maps/search/?api=1&query=37.3875,-122.0575"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="geo-ext-btn"
+                        >
+                            باز کردن در Google Maps ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Telemetry & Node Switcher Panel -->
+                <div class="geo-sidebar">
+                    <div class="geo-node-header">
+                        <span class="bento-label mono" id="geo-node-code">NODE // US-CA-SV01</span>
+                        <h3 id="geo-node-title">سیلیکون ولی، کالیفرنیا</h3>
+                        <p id="geo-node-desc">قلب تپنده نوآوری، هوش مصنوعی و شرکت‌های پیشرو فناوری جهان در خلیج سانفرانسیسکو.</p>
+                    </div>
+
+                    <div class="geo-telemetry-grid">
+                        <div class="geo-metric">
+                            <span class="mono">LOCAL TIME</span>
+                            <strong class="mono accent-text" id="geo-local-time">--:--:--</strong>
+                        </div>
+                        <div class="geo-metric">
+                            <span class="mono">SIGNAL PING</span>
+                            <strong class="mono" id="geo-ping">18 ms</strong>
+                        </div>
+                        <div class="geo-metric">
+                            <span class="mono">ELEVATION</span>
+                            <strong class="mono" id="geo-elevation">32 m</strong>
+                        </div>
+                        <div class="geo-metric">
+                            <span class="mono">SECTOR</span>
+                            <strong class="mono" id="geo-sector">TECH HQ</strong>
+                        </div>
+                    </div>
+
+                    <div class="geo-nodes-list">
+                        <span class="geo-list-label">انتخاب سریع ایستگاه جغرافیایی:</span>
+                        <div class="geo-node-buttons">
+                            <button type="button" class="geo-node-btn active" data-node="silicon">
+                                <span class="node-title">سیلیکون ولی (آمریکا)</span>
+                                <span class="node-sub mono">Silicon Valley • HQ</span>
+                            </button>
+                            <button type="button" class="geo-node-btn" data-node="mashhad">
+                                <span class="node-title">مشهد (موسسه حکیم طوس)</span>
+                                <span class="node-sub mono">Mashhad • Academic</span>
+                            </button>
+                            <button type="button" class="geo-node-btn" data-node="tokyo">
+                                <span class="node-title">توکیو (ژاپن)</span>
+                                <span class="node-sub mono">Tokyo • Robotics</span>
+                            </button>
+                            <button type="button" class="geo-node-btn" data-node="zurich">
+                                <span class="node-title">زوریخ (سوئیس)</span>
+                                <span class="node-sub mono">Zurich • AI Lab</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= -->
+        <!-- CYBER ARCADE MINI-GAME        -->
+        <!-- ============================= -->
+        <section class="section" id="arcade">
+            <div class="section-header reveal">
+                <span class="section-tag mono">07 // CYBER ARCADE ENGINE</span>
+                <h2 class="section-title">مینی‌گیم مار سایبری (Neon Snake)</h2>
+                <p class="section-subtitle">گوی‌های انرژی را جمع کنید و رکورد خود را ثبت نمایید (رنگ بازی با تم سایت هماهنگ می‌شود)</p>
+            </div>
+
+            <div class="arcade-wrapper spotlight-card reveal">
+                <!-- Game Viewport -->
+                <div class="arcade-stage" id="snake-stage">
+                    <canvas id="snake-canvas" width="480" height="360"></canvas>
+
+                    <div class="arcade-overlay" id="snake-overlay">
+                        <div class="arcade-badge mono">CANVAS 2D // 60 FPS</div>
+                        <h3 id="snake-overlay-title">آماده شروع بازی؟</h3>
+                        <p id="snake-overlay-sub">با کلیدهای جهت‌نما (یا WASD) در دسکتاپ و دکمه‌های لمسی در موبایل حرکت کنید.</p>
+                        <button type="button" id="snake-overlay-btn" class="btn btn-primary magnetic-btn">
+                            <span>شروع بازی</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Telemetry & Controls Sidebar -->
+                <div class="arcade-sidebar">
+                    <div class="arcade-stats-grid">
+                        <div class="arcade-stat-box">
+                            <span class="mono">SCORE</span>
+                            <strong class="mono accent-text" id="snake-score">0</strong>
+                        </div>
+                        <div class="arcade-stat-box">
+                            <span class="mono">BEST RECORD</span>
+                            <strong class="mono" id="snake-best">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="arcade-control-group">
+                        <span class="arcade-label">سطح سرعت بازی:</span>
+                        <div class="speed-tabs">
+                            <button type="button" class="speed-btn active" data-speed="125">عادی</button>
+                            <button type="button" class="speed-btn" data-speed="90">توربو</button>
+                            <button type="button" class="speed-btn" data-speed="62">هکر</button>
+                        </div>
+                    </div>
+
+                    <div class="arcade-action-row">
+                        <button type="button" id="snake-start-btn" class="arcade-btn primary">شروع مجدد</button>
+                        <button type="button" id="snake-pause-btn" class="arcade-btn secondary">توقف / ادامه</button>
+                    </div>
+
+                    <!-- Touch / On-Screen D-Pad -->
+                    <div class="dpad-box" aria-label="کنترل‌های لمسی بازی">
+                        <button type="button" class="dpad-btn up" data-dir="UP" aria-label="بالا">▲</button>
+                        <div class="dpad-mid">
+                            <button type="button" class="dpad-btn right" data-dir="RIGHT" aria-label="راست">►</button>
+                            <button type="button" class="dpad-btn down" data-dir="DOWN" aria-label="پایین">▼</button>
+                            <button type="button" class="dpad-btn left" data-dir="LEFT" aria-label="چپ">◄</button>
+                        </div>
+                    </div>
+
+                    <p class="arcade-hint mono">KEYS: ARROWS / WASD • SPACE: PAUSE</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= -->
+        <!-- STUDENT REGISTRATION PORTAL   -->
+        <!-- ============================= -->
+        <section class="section alt-section contact-section" id="contact">
+            <div class="section-header reveal">
+                <span class="section-tag mono">08 // STUDENT PORTAL</span>
                 <h2 class="section-title">فرم اطلاعات دانشجو</h2>
                 <p class="section-subtitle">لطفاً جهت ثبت اطلاعات در سامانه، فرم زیر را تکمیل نمایید</p>
             </div>
@@ -774,7 +943,7 @@
         </section>
 
         <!-- ============================= -->
-        <!-- TELEMETRY FOOTER -->
+        <!-- TELEMETRY FOOTER              -->
         <!-- ============================= -->
         <footer>
             <div class="footer-content">
@@ -801,7 +970,7 @@
     </div>
 
     <!-- ============================= -->
-    <!-- PROJECT DETAILS MODAL -->
+    <!-- PROJECT DETAILS MODAL         -->
     <!-- ============================= -->
     <div class="modal-backdrop" id="project-modal" aria-hidden="true">
         <div class="modal-card">
@@ -817,7 +986,21 @@
     </div>
 
     <!-- ============================= -->
-    <!-- COMMAND PALETTE (CTRL + K) -->
+    <!-- GALLERY LIGHTBOX MODAL        -->
+    <!-- ============================= -->
+    <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
+        <div class="lightbox-card">
+            <button type="button" class="modal-close" id="lightbox-close" aria-label="بستن">✕</button>
+            <img id="lightbox-img" src="" alt="پیش‌نمایش بزرگ تصویر">
+            <div class="lightbox-info">
+                <h3 id="lightbox-title">عنوان تصویر</h3>
+                <p id="lightbox-desc">توضیحات تصویر</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- COMMAND PALETTE (CTRL + K)    -->
     <!-- ============================= -->
     <div class="modal-backdrop" id="cmd-modal" aria-hidden="true">
         <div class="cmd-card">
@@ -835,6 +1018,8 @@
                 <button type="button" class="cmd-item" data-action="goto:#about"><span>باز کردن ترمینال و درباره من</span><span class="mono">CLI</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#skills"><span>مشاهده مهارت‌های فنی</span><span class="mono">SKILLS</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#projects"><span>بررسی پروژه‌های منتخب</span><span class="mono">PROJECTS</span></button>
+                <button type="button" class="cmd-item" data-action="goto:#location"><span>رادار موقعیت مکانی و نقشه سیلیکون ولی</span><span class="mono">MAP</span></button>
+                <button type="button" class="cmd-item" data-action="goto:#arcade"><span>اجرای مینی‌گیم مار سایبری</span><span class="mono">GAME</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#contact"><span>تکمیل فرم اطلاعات دانشجو</span><span class="mono">FORM</span></button>
                 <button type="button" class="cmd-item" data-action="theme:gold"><span>تغییر تم به طلایی سلطنتی (Solar Gold)</span><span class="mono">THEME</span></button>
                 <button type="button" class="cmd-item" data-action="theme:cyan"><span>تغییر تم به فیروزه‌ای سایبری (Cyber Cyan)</span><span class="mono">THEME</span></button>
