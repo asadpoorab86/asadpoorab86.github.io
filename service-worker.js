@@ -1,13 +1,13 @@
-const CACHE_NAME = 'abolfazl-pwa-v5';
+const CACHE_NAME = 'abolfazl-pwa-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './script.js',
+  './auth.js',
   './manifest.json',
   './icons/icon-192.png',
-  './icons/icon-512.png',
-  './auth.js'
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetch(request, { cache: 'no-cache' });
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           cache.put('./index.html', response.clone());
@@ -48,17 +48,15 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    const fetchPromise = fetch(request).then((response) => {
       if (response && response.ok) {
-        const cache = await caches.open(CACHE_NAME);
         cache.put(request, response.clone());
       }
       return response;
-    } catch (_) {
-      return Response.error();
-    }
+    }).catch(() => undefined);
+
+    return cached || (await fetchPromise) || Response.error();
   })());
 });
