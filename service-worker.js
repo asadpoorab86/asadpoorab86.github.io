@@ -1,10 +1,13 @@
-const CACHE_NAME = 'abolfazl-pwa-v8';
+const CACHE_NAME = 'abolfazl-pwa-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './casino.html',
   './style.css?v=8',
+  './casino.css?v=1',
   './script.js?v=8',
-  './auth.js?v=8',
+  './casino.js?v=1',
+  './auth.js?v=10',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -37,7 +40,7 @@ self.addEventListener('fetch', (event) => {
         const response = await fetch(request, { cache: 'no-cache' });
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put('./index.html', response.clone());
+          cache.put(request, response.clone());
         }
         return response;
       } catch (_) {
