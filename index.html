@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=7">
 
     <!-- Goftino Widget -->
     <script type="text/javascript">
@@ -64,7 +64,7 @@
         <div class="login-card tilt-element" id="login-card">
             <div class="login-top-bar mono">
                 <span class="status-led"></span>
-                <span>ABOLFAZL.OS // SECURE NODE v6.0</span>
+                <span>ABOLFAZL.OS // SECURE NODE v7.0</span>
             </div>
 
             <!-- Standard Login Form View -->
@@ -419,7 +419,7 @@
                     </div>
 
                     <div class="terminal-body mono" id="terminal-output">
-                        <div class="term-line muted">Welcome to AbolfazlOS v6.0 CLI. Type <span class="term-accent">'help'</span> or click a command above.</div>
+                        <div class="term-line muted">Welcome to AbolfazlOS v7.0 CLI. Type <span class="term-accent">'help'</span> or click a command above.</div>
                     </div>
 
                     <form class="terminal-input-row mono" id="terminal-form">
@@ -561,6 +561,8 @@
             <div class="cards projects-grid">
                 <article
                     class="card project-card spotlight-card tilt-element reveal"
+                    tabindex="0"
+                    role="button"
                     data-project-title="وب‌سایت پورتفولیو و سیستم‌عامل تعاملی PWA"
                     data-project-role="طراح UI/UX و توسعه‌دهنده فرانت‌اند"
                     data-project-desc="طراحی و پیاده‌سازی پورتفولیو تعاملی با معماری Spatial Glass، رادار موقعیت مکانی، ترمینال زنده CLI، مینی‌گیم سایبری داخلی، پالت دستورات سریع و قابلیت نصب به‌صورت PWA."
@@ -587,6 +589,8 @@
 
                 <article
                     class="card project-card spotlight-card tilt-element reveal"
+                    tabindex="0"
+                    role="button"
                     data-project-title="مجموعه الگوریتم‌ها و ساختار داده‌ها"
                     data-project-role="برنامه‌نویس هسته و الگوریتم"
                     data-project-desc="پیاده‌سازی الگوریتم‌های مرتب‌سازی، جستجوی بهینه، پردازش ماتریس‌ها و مدیریت ساختار داده‌ها با تمرکز بر کاهش پیچیدگی زمانی و بهینه‌سازی مصرف حافظه."
@@ -613,10 +617,12 @@
 
                 <article
                     class="card project-card spotlight-card tilt-element reveal"
+                    tabindex="0"
+                    role="button"
                     data-project-title="سامانه هوشمند ثبت اطلاعات دانشجو"
                     data-project-role="طراح فرم و تجربه کاربری"
-                    data-project-desc="طراحی سامانه ثبت مشخصات دانشجویان شامل نوار پیشرفت لحظه‌ای، اعتبارسنجی هوشمند کد ملی ۱۰ رقمی، شماره دانشجویی و ارسال مستقیم داده‌ها به ایمیل."
-                    data-project-stack="Semantic Forms, Live Validation, FormSubmit API"
+                    data-project-desc="طراحی سامانه ثبت مشخصات دانشجویان شامل نوار پیشرفت لحظه‌ای، اعتبارسنجی هوشمند کد ملی ۱۰ رقمی، شماره دانشجویی و ارسال مستقیم داده‌ها بدون بارگذاری مجدد صفحه."
+                    data-project-stack="Semantic Forms, Live Validation, Web3Forms API"
                 >
                     <div class="project-cover cover-3">
                         <span class="project-index mono">03</span>
@@ -650,7 +656,7 @@
             </div>
 
             <div class="geo-wrapper spotlight-card reveal">
-                <!-- Left/Right Map Viewport -->
+                <!-- Map Viewport -->
                 <div class="geo-map-frame">
                     <div class="geo-hud-top mono">
                         <span class="geo-live-tag"><i class="pulse-dot"></i> SATELLITE LINK ACTIVE</span>
@@ -818,7 +824,7 @@
             <form
                 class="contact-form spotlight-card reveal"
                 id="student-form"
-                action="https://formsubmit.co/asadpoorab86@gmail.com"
+                action="https://api.web3forms.com/submit"
                 method="POST"
             >
                 <!-- Live Form Completion Meter -->
@@ -830,8 +836,11 @@
                     <div class="form-completion-fill" id="form-progress-fill"></div>
                 </div>
 
-                <input type="hidden" name="_subject" value="ثبت اطلاعات جدید از سایت شخصی">
-                <input type="hidden" name="_template" value="table">
+                <!-- Web3Forms Configuration -->
+                <input type="hidden" name="access_key" value="51a5faf8-d987-41eb-af73-dd6f7324eb34">
+                <input type="hidden" name="subject" value="ثبت اطلاعات دانشجو جدید از سایت Abolfazl.os">
+                <input type="hidden" name="from_name" value="Abolfazl.os Student Portal">
+                <input type="checkbox" name="botcheck" style="display: none;">
 
                 <div class="form-row">
                     <div class="form-group">
@@ -893,12 +902,12 @@
                         <label>جنسیت <span class="req">*</span></label>
                         <div class="radio-group">
                             <label class="radio-card">
-                                <input type="radio" name="gender" value="male" required>
+                                <input type="radio" name="gender" value="مرد" required>
                                 <span>مرد</span>
                             </label>
 
                             <label class="radio-card">
-                                <input type="radio" name="gender" value="female">
+                                <input type="radio" name="gender" value="زن">
                                 <span>زن</span>
                             </label>
                         </div>
@@ -1029,8 +1038,8 @@
         </div>
     </div>
 
-    <script src="auth.js"></script>
-    <script src="script.js"></script>
+    <script src="auth.js?v=7"></script>
+    <script src="script.js?v=7"></script>
 
     <!-- SERVICE WORKER -->
     <script>
