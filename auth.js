@@ -40,7 +40,7 @@ loginForm.addEventListener("submit", function (event) {
 
             const steps = [
                 { p: "35%", text: "Verifying Cryptographic Key..." },
-                { p: "75%", text: "Mounting Spatial Glass & CLI Modules..." },
+                { p: "75%", text: "Mounting Geo-Radar, CLI & Arcade Modules..." },
                 { p: "100%", text: "Access Granted. Welcome Abolfazl!" }
             ];
 
@@ -87,7 +87,6 @@ document.getElementById("toggle-password").addEventListener("click", function ()
     }
 });
 
-// دکمه قفل کردن صفحه در هدر
 const lockSiteBtn = document.getElementById("lock-site-btn");
 if (lockSiteBtn) {
     lockSiteBtn.addEventListener("click", () => {
