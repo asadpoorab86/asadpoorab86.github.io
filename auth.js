@@ -32,14 +32,17 @@ loginForm.addEventListener("submit", function (event) {
             setTimeout(() => {
                 loginScreen.style.display = "none";
                 document.body.classList.add("authenticated");
-            }, 400);
+                if (typeof showToast === "function") {
+                    showToast("خوش آمدید، ابوالفضل!");
+                }
+            }, 420);
         } else {
             document.body.classList.add("authenticated");
         }
 
         passwordInput.value = "";
     } else {
-        errorMessage.textContent = "رمز عبور وارد شده صحیح نیست!";
+        errorMessage.textContent = "رمز عبور اشتباه است! مجدداً تلاش کنید.";
         if (loginCard) {
             loginCard.classList.remove("shake");
             void loginCard.offsetWidth;
@@ -60,3 +63,16 @@ document.getElementById("toggle-password").addEventListener("click", function ()
         this.textContent = "نمایش";
     }
 });
+
+// دکمه قفل کردن صفحه در هدر (برای نمایش صفحه ورود هنگام ارائه)
+const lockSiteBtn = document.getElementById("lock-site-btn");
+if (lockSiteBtn) {
+    lockSiteBtn.addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        document.body.classList.remove("authenticated");
+        if (loginScreen) {
+            loginScreen.style.display = "flex";
+            requestAnimationFrame(() => loginScreen.classList.remove("hide"));
+        }
+    });
+}
