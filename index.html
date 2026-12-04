@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="cyan">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#060b19">
+    <meta name="theme-color" content="#030612">
     <meta name="description" content="وب‌سایت شخصی و پورتفولیو ابوالفضل چرخ‌تاب - دانشجوی کامپیوتر و توسعه‌دهنده وب">
 
     <meta name="mobile-web-app-capable" content="yes">
@@ -17,14 +17,14 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
 
-    <!-- Google Fonts: Vazirmatn & JetBrains Mono -->
+    <!-- Fonts: Vazirmatn & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Goftino -->
+    <!-- Goftino Widget -->
     <script type="text/javascript">
         !function(){
             var i="FaagLH",
@@ -44,32 +44,45 @@
 
 <body>
 
-    <!-- Ambient Background Effects -->
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+    <!-- Film Grain Noise Overlay & Interactive Canvas -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
+    <div class="aurora-blob blob-1" aria-hidden="true"></div>
+    <div class="aurora-blob blob-2" aria-hidden="true"></div>
+
+    <!-- Custom Magnetic Cursor (Desktop) -->
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-box" class="toast-box" aria-live="polite"></div>
 
     <!-- ============================= -->
-    <!-- LOGIN PANEL -->
+    <!-- LOGIN PANEL (CYBER GLASS) -->
     <!-- ============================= -->
     <div id="login-screen">
-        <div class="login-card" id="login-card">
+        <div class="login-card tilt-element" id="login-card">
+            <div class="login-top-bar mono">
+                <span class="status-indicator"></span>
+                <span>SECURE GATEWAY // v4.0</span>
+            </div>
+
             <div class="login-badge">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
                 </svg>
             </div>
 
-            <h2>احراز هویت دسترسی</h2>
-            <p>برای مشاهده پورتفولیو و اطلاعات، رمز عبور را وارد کنید.</p>
+            <h2>ورود به فضای کاری</h2>
+            <p>جهت دسترسی به پورتفولیو و سامانه اطلاعات، رمز عبور را وارد کنید.</p>
 
             <form id="login-form">
                 <div class="password-box">
                     <input
                         type="password"
                         id="login-password"
-                        placeholder="رمز عبور..."
+                        placeholder="رمز عبور را وارد کنید..."
                         autocomplete="current-password"
                         required
                     >
@@ -80,18 +93,17 @@
 
                 <p id="login-error" role="alert"></p>
 
-                <button type="submit" class="login-btn">
-                    <span>ورود به پنل</span>
+                <button type="submit" class="login-btn magnetic-btn">
+                    <span>تایید و ورود</span>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-                        <polyline points="10 17 15 12 10 7"></polyline>
-                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
                     </svg>
                 </button>
             </form>
 
-            <div class="login-footer">
-                <span class="mono">SYS.AUTH // ABOLFAZL CHARKHTAB</span>
+            <div class="login-footer mono">
+                <span>ABOLFAZL CHARKHTAB © 2026</span>
             </div>
         </div>
     </div>
@@ -101,19 +113,19 @@
     <!-- ============================= -->
     <div id="protected-site">
 
-        <!-- Scroll Progress Bar -->
+        <!-- Scroll Progress Line -->
         <div class="scroll-progress" id="scroll-progress"></div>
 
-        <!-- Header -->
+        <!-- Floating Dynamic Pill Header -->
         <header id="header">
             <nav class="navbar">
                 <a href="#home" class="logo">
-                    <span class="logo-dot"></span>
+                    <span class="logo-orb"></span>
                     <span>Abolfazl<span class="mono accent-text">.dev</span></span>
                 </a>
 
                 <input type="checkbox" id="menu-toggle">
-                <label for="menu-toggle" class="hamburger" aria-label="منو">
+                <label for="menu-toggle" class="hamburger" aria-label="باز کردن منو">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -126,8 +138,25 @@
                     <li><a href="#skills" class="nav-link">مهارت‌ها</a></li>
                     <li><a href="#education" class="nav-link">تحصیلات</a></li>
                     <li><a href="#projects" class="nav-link">پروژه‌ها</a></li>
-                    <li><a href="#contact" class="nav-link nav-cta">ثبت اطلاعات</a></li>
+                    <li><a href="#contact" class="nav-link">ثبت اطلاعات</a></li>
                 </ul>
+
+                <div class="nav-controls">
+                    <!-- Live Theme Switcher -->
+                    <div class="theme-switcher" title="تغییر پالت رنگی سایت">
+                        <button type="button" class="theme-dot active" data-set-theme="cyan" aria-label="تم فیروزه‌ای"></button>
+                        <button type="button" class="theme-dot" data-set-theme="emerald" aria-label="تم زمردی"></button>
+                        <button type="button" class="theme-dot" data-set-theme="violet" aria-label="تم بنفش"></button>
+                    </div>
+
+                    <!-- Lock / Demo Login Button -->
+                    <button type="button" id="lock-site-btn" class="icon-action-btn" title="قفل کردن صفحه (نمایش ورود)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </button>
+                </div>
             </nav>
         </header>
 
@@ -138,35 +167,37 @@
             <div class="hero-content reveal">
                 <div class="status-pill">
                     <span class="pulse-dot"></span>
-                    <span>آماده یادگیری و همکاری در پروژه‌های نرم‌افزاری</span>
+                    <span>پورتفولیو تخصصی مهندسی نرم‌افزار و وب</span>
                 </div>
 
                 <h1>
                     سلام، من ابوالفضل چرخ‌تاب هستم؛
-                    <span class="gradient-text">دانشجوی کاردانی کامپیوتر</span>
+                    <span class="typing-wrapper">
+                        <span class="gradient-text" id="typing-text">دانشجوی کاردانی کامپیوتر</span><span class="typing-cursor">|</span>
+                    </span>
                 </h1>
 
                 <p class="hero-description">
-                    علاقه‌مند به دنیای مهندسی نرم‌افزار، طراحی رابط‌های کاربری مدرن، توسعه وب و حل مسائل الگوریتمی با نگاه خلاقانه و دقیق.
+                    ترکیب منطق الگوریتمی با طراحی رابط‌های کاربری نسل جدید. علاقه‌مند به خلق تجربه‌های وب تعاملی، کدنویسی تمیز و یادگیری عمیق فناوری‌های مدرن.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#about" class="btn btn-primary">
-                        <span>آشنایی بیشتر</span>
+                    <a href="#projects" class="btn btn-primary magnetic-btn">
+                        <span>مشاهده پروژه‌ها</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="19" y1="12" x2="5" y2="12"></line>
                             <polyline points="12 19 5 12 12 5"></polyline>
                         </svg>
                     </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        فرم ثبت اطلاعات
+                    <a href="#contact" class="btn btn-secondary magnetic-btn">
+                        <span>فرم ثبت اطلاعات دانشجو</span>
                     </a>
                 </div>
 
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <strong class="mono">+4</strong>
-                        <span>تکنولوژی کلیدی</span>
+                        <strong class="mono counter" data-target="4" data-prefix="+">0</strong>
+                        <span>زبان و تکنولوژی</span>
                     </div>
                     <div class="stat-divider"></div>
                     <div class="stat-item">
@@ -175,174 +206,238 @@
                     </div>
                     <div class="stat-divider"></div>
                     <div class="stat-item">
-                        <strong class="mono">100%</strong>
-                        <span>اشتیاق به کدنویسی</span>
+                        <strong class="mono counter" data-target="100" data-suffix="%">0</strong>
+                        <span>تمرکز بر کیفیت UI/UX</span>
                     </div>
                 </div>
             </div>
 
             <div class="hero-visual reveal">
-                <div class="profile-wrapper">
-                    <div class="profile-ring"></div>
-                    <div class="profile-image">
+                <div class="profile-stage tilt-element" id="profile-stage">
+                    <div class="orbit-ring ring-outer"></div>
+                    <div class="orbit-ring ring-inner"></div>
+                    <div class="profile-card-3d">
+                        <div class="holo-sheen"></div>
                         <img src="images/profile.jpg" alt="تصویر پروفایل ابوالفضل چرخ‌تاب">
                     </div>
-                    <div class="floating-badge badge-top mono">&lt;Frontend /&gt;</div>
-                    <div class="floating-badge badge-bottom mono">Python &amp; C++</div>
+
+                    <div class="float-chip chip-1 mono">
+                        <span class="chip-dot"></span> UI / UX Design
+                    </div>
+                    <div class="float-chip chip-2 mono">
+                        &lt;HTML5 • CSS3 • JS /&gt;
+                    </div>
+                    <div class="float-chip chip-3 mono">
+                        Python &amp; C++
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ============================= -->
-        <!-- IMAGE SLIDER -->
+        <!-- CINEMATIC GALLERY SLIDER -->
         <!-- ============================= -->
-        <section class="section slider-section" id="gallery">
+        <section class="section" id="gallery">
             <div class="section-header reveal">
-                <span class="section-tag mono">GALLERY // SHOWCASE</span>
-                <h2 class="section-title">گالری تصاویر</h2>
-                <p class="section-subtitle">مجموعه‌ای منتخب از تصاویر، محیط کار و فعالیت‌های علمی من</p>
+                <span class="section-tag mono">01 // VISUAL SHOWCASE</span>
+                <h2 class="section-title">گالری تصاویر و مستندات</h2>
+                <p class="section-subtitle">مجموعه‌ای از تصاویر منتخب، فضای کدنویسی و فعالیت‌های علمی من</p>
             </div>
 
-            <div class="slider-container reveal" id="slider-container">
+            <div class="slider-wrapper reveal" id="slider-container">
+                <div class="slider-progress-track">
+                    <div class="slider-progress-fill" id="slider-timer-bar"></div>
+                </div>
+
                 <div class="slides">
                     <div class="slide active">
                         <img src="images/slide1.jpg" alt="تصویر اول">
                         <div class="slide-caption">
-                            <span class="slide-counter mono">01 / 04</span>
+                            <span class="slide-badge mono">SLIDE 01 / 04</span>
                             <h3>تصویر اول</h3>
-                            <p>توضیحی درباره تصویر اول و فعالیت‌های مرتبط</p>
+                            <p>توضیحی درباره تصویر اول و دستاوردهای مرتبط</p>
                         </div>
                     </div>
 
                     <div class="slide">
                         <img src="images/slide2.jpg" alt="تصویر دوم">
                         <div class="slide-caption">
-                            <span class="slide-counter mono">02 / 04</span>
+                            <span class="slide-badge mono">SLIDE 02 / 04</span>
                             <h3>تصویر دوم</h3>
-                            <p>توضیحی درباره تصویر دوم و فعالیت‌های مرتبط</p>
+                            <p>توضیحی درباره تصویر دوم و فعالیت‌های دانشگاهی</p>
                         </div>
                     </div>
 
                     <div class="slide">
                         <img src="images/slide3.jpg" alt="تصویر سوم">
                         <div class="slide-caption">
-                            <span class="slide-counter mono">03 / 04</span>
+                            <span class="slide-badge mono">SLIDE 03 / 04</span>
                             <h3>تصویر سوم</h3>
-                            <p>توضیحی درباره تصویر سوم و فعالیت‌های مرتبط</p>
+                            <p>توضیحی درباره تصویر سوم و پروژه‌های برنامه‌نویسی</p>
                         </div>
                     </div>
 
                     <div class="slide">
                         <img src="images/slide4.jpg" alt="تصویر چهارم">
                         <div class="slide-caption">
-                            <span class="slide-counter mono">04 / 04</span>
+                            <span class="slide-badge mono">SLIDE 04 / 04</span>
                             <h3>تصویر چهارم</h3>
-                            <p>توضیحی درباره تصویر چهارم و فعالیت‌های مرتبط</p>
+                            <p>توضیحی درباره تصویر چهارم و مسیر یادگیری</p>
                         </div>
                     </div>
                 </div>
 
-                <button class="slider-btn prev" onclick="changeSlide(-1)" aria-label="اسلاید قبلی">
-                    &#10094;
-                </button>
-                <button class="slider-btn next" onclick="changeSlide(1)" aria-label="اسلاید بعدی">
-                    &#10095;
-                </button>
+                <div class="slider-controls-bar">
+                    <div class="slider-dots">
+                        <button type="button" class="dot active" onclick="currentSlide(0)" aria-label="اسلاید ۱"></button>
+                        <button type="button" class="dot" onclick="currentSlide(1)" aria-label="اسلاید ۲"></button>
+                        <button type="button" class="dot" onclick="currentSlide(2)" aria-label="اسلاید ۳"></button>
+                        <button type="button" class="dot" onclick="currentSlide(3)" aria-label="اسلاید ۴"></button>
+                    </div>
 
-                <div class="slider-dots">
-                    <span class="dot active" onclick="currentSlide(0)"></span>
-                    <span class="dot" onclick="currentSlide(1)"></span>
-                    <span class="dot" onclick="currentSlide(2)"></span>
-                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <div class="slider-arrows">
+                        <button type="button" class="slider-btn prev" onclick="changeSlide(-1)" aria-label="قبلی">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                        <button type="button" class="slider-btn next" onclick="changeSlide(1)" aria-label="بعدی">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ============================= -->
-        <!-- ABOUT SECTION -->
+        <!-- BENTO GRID ABOUT SECTION -->
         <!-- ============================= -->
         <section class="section" id="about">
             <div class="section-header reveal">
-                <span class="section-tag mono">ABOUT // PROFILE</span>
+                <span class="section-tag mono">02 // IDENTITY &amp; BENTO</span>
                 <h2 class="section-title">درباره من</h2>
+                <p class="section-subtitle">نگاهی دقیق‌تر به پیشینه تحصیلی، طرز فکر مهندسی و ساختار فنی من</p>
             </div>
 
-            <div class="about-grid reveal">
-                <div class="about-box spotlight-card">
-                    <h3>مسیر من در دنیای فناوری</h3>
+            <div class="bento-grid reveal">
+                <!-- Main Bio Card -->
+                <div class="bento-card bento-bio spotlight-card">
+                    <div class="bento-label mono">BIOGRAPHY</div>
+                    <h3>داستان من در دنیای نرم‌افزار</h3>
                     <p>
-                        من <strong>ابوالفضل چرخ‌تاب</strong> هستم؛ دانشجوی رشته کامپیوتر در موسسه آموزش عالی حکیم طوس. تمرکز اصلی من بر یادگیری عمیق مفاهیم پایه علوم کامپیوتر، الگوریتم‌نویسی و پیاده‌سازی وب‌سایت‌های مدرن و واکنش‌گرا است.
+                        من <strong>ابوالفضل چرخ‌تاب</strong> هستم؛ دانشجوی کاردانی کامپیوتر در <strong>موسسه آموزش عالی حکیم طوس</strong>. از همان ابتدا مجذوب این بودم که چطور چند خط کد منطقی می‌تواند به یک محصول گرافیکی زنده و کاربردی تبدیل شود.
                     </p>
                     <p>
-                        باور دارم که ترکیب کدنویسی تمیز و طراحی کاربرپسند می‌تواند تجربه‌های دیجیتال ماندگاری خلق کند. همواره در حال ارتقای دانش فنی خود در زمینه‌های توسعه وب و برنامه‌نویسی هستم.
+                        تمرکز فعلی من بر تسلط بر استانداردهای مدرن توسعه وب، طراحی رابط‌های کاربری واکنش‌گرا و تقویت تفکر الگوریتمی با زبان‌های Python و C++ است.
                     </p>
                 </div>
 
-                <div class="code-window spotlight-card" dir="ltr">
+                <!-- Interactive JSON Code Window -->
+                <div class="bento-card bento-code spotlight-card" dir="ltr">
                     <div class="window-header">
-                        <span class="win-dot red"></span>
-                        <span class="win-dot yellow"></span>
-                        <span class="win-dot green"></span>
-                        <span class="win-title mono">developer.json</span>
+                        <div class="win-dots">
+                            <span class="win-dot red"></span>
+                            <span class="win-dot yellow"></span>
+                            <span class="win-dot green"></span>
+                        </div>
+                        <span class="win-title mono">abolfazl.config.json</span>
+                        <button type="button" id="copy-json-btn" class="copy-btn mono">Copy</button>
                     </div>
-                    <pre class="code-content mono"><code>{
-  <span class="code-key">"name"</span>: <span class="code-str">"Abolfazl Charkhtab"</span>,
-  <span class="code-key">"role"</span>: <span class="code-str">"Computer Science Student"</span>,
-  <span class="code-key">"university"</span>: <span class="code-str">"Hakim Toos Institute"</span>,
-  <span class="code-key">"stack"</span>: [<span class="code-str">"HTML5"</span>, <span class="code-str">"CSS3"</span>, <span class="code-str">"Python"</span>, <span class="code-str">"C++"</span>],
-  <span class="code-key">"focus"</span>: <span class="code-str">"Clean UI &amp; Algorithms"</span>
+                    <pre class="code-content mono" id="json-source"><code>{
+  <span class="code-key">"developer"</span>: <span class="code-str">"Abolfazl Charkhtab"</span>,
+  <span class="code-key">"degree"</span>: <span class="code-str">"Associate in Computer"</span>,
+  <span class="code-key">"institute"</span>: <span class="code-str">"Hakim Toos"</span>,
+  <span class="code-key">"coreStack"</span>: [
+    <span class="code-str">"HTML5"</span>, <span class="code-str">"CSS3"</span>,
+    <span class="code-str">"Python"</span>, <span class="code-str">"C++"</span>
+  ],
+  <span class="code-key">"availableForProjects"</span>: <span class="code-bool">true</span>
 }</code></pre>
+                </div>
+
+                <!-- Live Location & Time Widget -->
+                <div class="bento-card bento-clock spotlight-card">
+                    <div class="bento-label mono">LIVE TELEMETRY</div>
+                    <div class="clock-display mono" id="live-clock">--:--:--</div>
+                    <p class="clock-sub">ایران • مشهد (موسسه حکیم طوس)</p>
+                </div>
+
+                <!-- Engineering Mindset Card -->
+                <div class="bento-card bento-mindset spotlight-card">
+                    <div class="bento-label mono">DESIGN PHILOSOPHY</div>
+                    <h4>دقت در جزئیات + معماری تمیز</h4>
+                    <p>هر پیکسل و هر خط کد باید هدفمند، سریع و سازگار با تمام نمایشگرها باشد.</p>
                 </div>
             </div>
         </section>
 
         <!-- ============================= -->
-        <!-- SKILLS SECTION -->
+        <!-- SKILLS SECTION WITH FILTER -->
         <!-- ============================= -->
         <section class="section alt-section" id="skills">
             <div class="section-header reveal">
-                <span class="section-tag mono">STACK // SKILLS</span>
-                <h2 class="section-title">مهارت‌های فنی</h2>
-                <p class="section-subtitle">ابزارها و زبان‌هایی که در پروژه‌های خود به کار می‌برم</p>
+                <span class="section-tag mono">03 // TECHNICAL ARSENAL</span>
+                <h2 class="section-title">مهارت‌ها و تکنولوژی‌ها</h2>
+                <p class="section-subtitle">تسلط فنی در حوزه‌های طراحی رابط کاربری و برنامه‌نویسی ساخت‌یافته</p>
+
+                <div class="filter-tabs" role="tablist">
+                    <button type="button" class="filter-btn active" data-filter="all">همه مهارت‌ها</button>
+                    <button type="button" class="filter-btn" data-filter="web">توسعه وب (Frontend)</button>
+                    <button type="button" class="filter-btn" data-filter="core">برنامه‌نویسی هسته</button>
+                </div>
             </div>
 
-            <div class="cards">
-                <div class="card spotlight-card reveal">
-                    <div class="card-icon mono">&lt;/&gt;</div>
+            <div class="cards skills-grid">
+                <div class="card skill-card spotlight-card tilt-element reveal" data-category="web">
+                    <div class="skill-card-top">
+                        <div class="card-icon mono">&lt;/&gt;</div>
+                        <span class="skill-percent mono">92%</span>
+                    </div>
                     <h3>HTML5</h3>
-                    <p>پیاده‌سازی ساختار استاندارد، معنایی (Semantic) و بهینه برای موتورهای جستجو</p>
-                    <div class="skill-bar"><span style="width: 92%"></span></div>
+                    <p>پیاده‌سازی ساختار استاندارد، معنایی (Semantic)، دسترس‌پذیر و بهینه برای موتورهای جستجو</p>
+                    <div class="skill-bar"><span data-width="92%"></span></div>
                 </div>
 
-                <div class="card spotlight-card reveal">
-                    <div class="card-icon mono">#CSS</div>
-                    <h3>CSS3</h3>
-                    <p>طراحی واکنش‌گرا (Responsive)، چیدمان‌های مدرن Grid/Flexbox و انیمیشن‌های روان</p>
-                    <div class="skill-bar"><span style="width: 88%"></span></div>
+                <div class="card skill-card spotlight-card tilt-element reveal" data-category="web">
+                    <div class="skill-card-top">
+                        <div class="card-icon mono">#CSS</div>
+                        <span class="skill-percent mono">88%</span>
+                    </div>
+                    <h3>CSS3 &amp; Modern UI</h3>
+                    <p>طراحی واکنش‌گرا، چیدمان‌های پیچیده Grid/Flexbox، افکت‌های Glassmorphism و انیمیشن</p>
+                    <div class="skill-bar"><span data-width="88%"></span></div>
                 </div>
 
-                <div class="card spotlight-card reveal">
-                    <div class="card-icon mono">Py</div>
+                <div class="card skill-card spotlight-card tilt-element reveal" data-category="core">
+                    <div class="skill-card-top">
+                        <div class="card-icon mono">Py</div>
+                        <span class="skill-percent mono">82%</span>
+                    </div>
                     <h3>Python</h3>
-                    <p>برنامه‌نویسی ساخت‌یافته، اسکریپت‌نویسی و حل مسائل الگوریتمی</p>
-                    <div class="skill-bar"><span style="width: 80%"></span></div>
+                    <p>برنامه‌نویسی ساخت‌یافته، اتوماسیون، کار با داده‌ها و حل مسائل الگوریتمی</p>
+                    <div class="skill-bar"><span data-width="82%"></span></div>
                 </div>
 
-                <div class="card spotlight-card reveal">
-                    <div class="card-icon mono">C++</div>
+                <div class="card skill-card spotlight-card tilt-element reveal" data-category="core">
+                    <div class="skill-card-top">
+                        <div class="card-icon mono">C++</div>
+                        <span class="skill-percent mono">78%</span>
+                    </div>
                     <h3>C++</h3>
-                    <p>درک عمیق حافظه، ساختمان داده‌ها و پیاده‌سازی الگوریتم‌های بهینه</p>
-                    <div class="skill-bar"><span style="width: 78%"></span></div>
+                    <p>مدیریت حافظه، ساختمان داده‌ها، اشاره گرها و پیاده‌سازی الگوریتم‌های سریع</p>
+                    <div class="skill-bar"><span data-width="78%"></span></div>
                 </div>
             </div>
         </section>
 
         <!-- ============================= -->
-        <!-- EDUCATION SECTION -->
+        <!-- EDUCATION TIMELINE -->
         <!-- ============================= -->
         <section class="section" id="education">
             <div class="section-header reveal">
-                <span class="section-tag mono">ACADEMIC // TIMELINE</span>
+                <span class="section-tag mono">04 // ACADEMIC PATH</span>
                 <h2 class="section-title">سوابق تحصیلی</h2>
             </div>
 
@@ -350,84 +445,128 @@
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content spotlight-card">
-                        <span class="timeline-date mono">۱۴۰۴ - اکنون</span>
+                        <div class="timeline-meta">
+                            <span class="timeline-date mono">۱۴۰۴ - اکنون</span>
+                            <span class="timeline-badge">در حال تحصیل</span>
+                        </div>
                         <h3>کاردانی کامپیوتر</h3>
-                        <p>موسسه آموزش عالی حکیم طوس — تمرکز بر مبانی برنامه‌نویسی، طراحی وب و ساختار داده‌ها</p>
+                        <p>موسسه آموزش عالی حکیم طوس — تمرکز ویژه بر مهندسی نرم‌افزار، طراحی وب مدرن و مبانی الگوریتم</p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content spotlight-card">
-                        <span class="timeline-date mono">۱۴۰۱ - ۱۴۰۴</span>
+                        <div class="timeline-meta">
+                            <span class="timeline-date mono">۱۴۰۱ - ۱۴۰۴</span>
+                            <span class="timeline-badge muted">فارغ‌التحصیل</span>
+                        </div>
                         <h3>دوره متوسطه دوم</h3>
-                        <p>اتمام دوره متوسطه و آغاز فعالیت جدی در حوزه کامپیوتر و برنامه‌نویسی</p>
+                        <p>اتمام موفق دوره متوسطه و آغاز فعالیت تخصصی در حوزه برنامه‌نویسی و فناوری اطلاعات</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ============================= -->
-        <!-- PROJECTS SECTION -->
+        <!-- PROJECTS SECTION (WITH MODAL) -->
         <!-- ============================= -->
         <section class="section alt-section" id="projects">
             <div class="section-header reveal">
-                <span class="section-tag mono">WORK // PROJECTS</span>
+                <span class="section-tag mono">05 // SELECTED WORKS</span>
                 <h2 class="section-title">پروژه‌های منتخب</h2>
-                <p class="section-subtitle">نمونه‌ای از تمرین‌ها و پروژه‌های پیاده‌سازی شده</p>
+                <p class="section-subtitle">برای مشاهده جزئیات فنی و معماری هر پروژه، روی آن کلیک کنید</p>
             </div>
 
             <div class="cards projects-grid">
-                <article class="card project-card spotlight-card reveal">
-                    <div class="project-top">
-                        <span class="project-status">تکمیل شده</span>
-                        <span class="mono project-num">01</span>
+                <article
+                    class="card project-card spotlight-card tilt-element reveal"
+                    data-project-title="وب‌سایت پورتفولیو و سامانه PWA"
+                    data-project-role="طراح UI/UX و توسعه‌دهنده فرانت‌اند"
+                    data-project-desc="طراحی و پیاده‌سازی وب‌سایت شخصی مدرن با قابلیت نصب به‌صورت اپلیکیشن (PWA)، سیستم احراز هویت سمت کلاینت، اسلایدر لمسی، انیمیشن‌های سه‌بعدی و معماری کاملاً واکنش‌گرا."
+                    data-project-stack="HTML5, CSS3, Vanilla JS, Service Worker, PWA"
+                >
+                    <div class="project-cover cover-1">
+                        <span class="project-index mono">01</span>
+                        <div class="cover-shape"></div>
                     </div>
-                    <h3>پروژه طراحی وب شخصی</h3>
-                    <p>طراحی و پیاده‌سازی وب‌سایت پورتفولیو با قابلیت PWA، اسلایدر تعاملی و پنل ورود.</p>
-                    <div class="tech-tags mono">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
+                    <div class="project-body">
+                        <div class="project-top">
+                            <span class="project-status">تکمیل شده</span>
+                            <span class="project-more">جزئیات بیشتر ←</span>
+                        </div>
+                        <h3>پروژه طراحی وب</h3>
+                        <p>طراحی پورتفولیو تعاملی با معماری شیشه‌ای، انیمیشن‌های سه‌بعدی و قابلیت PWA.</p>
+                        <div class="tech-tags mono">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="card project-card spotlight-card reveal">
-                    <div class="project-top">
-                        <span class="project-status">الگوریتمی</span>
-                        <span class="mono project-num">02</span>
+                <article
+                    class="card project-card spotlight-card tilt-element reveal"
+                    data-project-title="مجموعه حل مسائل الگوریتمی"
+                    data-project-role="برنامه‌نویس هسته و الگوریتم"
+                    data-project-desc="پیاده‌سازی الگوریتم‌های مرتب‌سازی، جستجو، پردازش ماتریس‌ها و مدیریت ساختار داده‌ها با تمرکز بر کاهش پیچیدگی زمانی و بهینه‌سازی مصرف حافظه."
+                    data-project-stack="Python 3, C++, Data Structures, Algorithms"
+                >
+                    <div class="project-cover cover-2">
+                        <span class="project-index mono">02</span>
+                        <div class="cover-shape"></div>
                     </div>
-                    <h3>پروژه برنامه‌نویسی</h3>
-                    <p>پیاده‌سازی مجموعه‌ای از مسائل الگوریتمی و پردازش داده با رویکرد بهینه‌سازی زمان اجرا.</p>
-                    <div class="tech-tags mono">
-                        <span>Python</span>
-                        <span>C++</span>
+                    <div class="project-body">
+                        <div class="project-top">
+                            <span class="project-status">الگوریتمی</span>
+                            <span class="project-more">جزئیات بیشتر ←</span>
+                        </div>
+                        <h3>پروژه برنامه‌نویسی</h3>
+                        <p>پیاده‌سازی الگوریتم‌های بهینه و ساختار داده‌ها با زبان‌های پایتون و سی‌پلاس‌پلاس.</p>
+                        <div class="tech-tags mono">
+                            <span>Python</span>
+                            <span>C++</span>
+                            <span>Algorithms</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="card project-card spotlight-card reveal">
-                    <div class="project-top">
-                        <span class="project-status">آکادمیک</span>
-                        <span class="mono project-num">03</span>
+                <article
+                    class="card project-card spotlight-card tilt-element reveal"
+                    data-project-title="سامانه جامع ثبت اطلاعات دانشجو"
+                    data-project-role="طراح فرم و تجربه کاربری"
+                    data-project-desc="طراحی سامانه ثبت مشخصات دانشجویان شامل اعتبارسنجی لحظه‌ای کد ملی ۱۰ رقمی، شماره دانشجویی و ارسال خودکار داده‌ها به ایمیل مدیریت."
+                    data-project-stack="Semantic Forms, Regex Validation, FormSubmit API"
+                >
+                    <div class="project-cover cover-3">
+                        <span class="project-index mono">03</span>
+                        <div class="cover-shape"></div>
                     </div>
-                    <h3>سامانه ثبت اطلاعات دانشجو</h3>
-                    <p>طراحی فرم استاندارد ثبت مشخصات دانشجویی همراه با اعتبارسنجی داده‌ها و ارسال مستقیم.</p>
-                    <div class="tech-tags mono">
-                        <span>UI/UX</span>
-                        <span>Forms</span>
+                    <div class="project-body">
+                        <div class="project-top">
+                            <span class="project-status">آکادمیک</span>
+                            <span class="project-more">جزئیات بیشتر ←</span>
+                        </div>
+                        <h3>پروژه دانشگاهی</h3>
+                        <p>سامانه هوشمند جمع‌آوری و اعتبارسنجی مشخصات دانشجویان با رابط کاربری استاندارد.</p>
+                        <div class="tech-tags mono">
+                            <span>UI/UX</span>
+                            <span>Validation</span>
+                            <span>Web App</span>
+                        </div>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- ============================= -->
-        <!-- CONTACT SECTION -->
+        <!-- CONTACT / STUDENT FORM -->
         <!-- ============================= -->
         <section class="section contact-section" id="contact">
             <div class="section-header reveal">
-                <span class="section-tag mono">FORM // REGISTRATION</span>
-                <h2 class="section-title">فرم اطلاعات دانشجو</h2>
-                <p class="section-subtitle">لطفاً جهت ثبت اطلاعات در سامانه، فرم زیر را با دقت تکمیل نمایید</p>
+                <span class="section-tag mono">06 // STUDENT PORTAL</span>
+                <h2 class="section-title">فرم ثبت اطلاعات دانشجو</h2>
+                <p class="section-subtitle">مشخصات خود را جهت ثبت در سامانه وارد نمایید؛ اعتبارسنجی فیلدها به‌صورت خودکار انجام می‌شود</p>
             </div>
 
             <form
@@ -453,12 +592,15 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="nationalcode">کد ملی <span class="req">*</span></label>
+                        <label for="nationalcode">
+                            کد ملی <span class="req">*</span>
+                            <span class="field-hint mono" id="nc-status">0 / 10</span>
+                        </label>
                         <input
                             type="text"
                             id="nationalcode"
                             name="nationalcode"
-                            placeholder="کد ملی ۱۰ رقمی"
+                            placeholder="کد ملی ۱۰ رقمی بدون خط تیره"
                             maxlength="10"
                             pattern="[0-9]{10}"
                             inputmode="numeric"
@@ -472,7 +614,7 @@
                             type="text"
                             id="studentid"
                             name="studentid"
-                            placeholder="شماره دانشجویی"
+                            placeholder="شماره دانشجویی خود را وارد کنید"
                             inputmode="numeric"
                             required
                         >
@@ -526,13 +668,17 @@
                         id="message"
                         name="message"
                         rows="4"
-                        placeholder="در صورت نیاز توضیحات خود را اینجا بنویسید..."
+                        placeholder="در صورت نیاز توضیحات یا پیام خود را اینجا بنویسید..."
                     ></textarea>
                 </div>
 
                 <div class="form-buttons">
-                    <button type="submit" class="submit-btn">
+                    <button type="submit" class="submit-btn magnetic-btn">
                         <span>ثبت و ارسال اطلاعات</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
                     </button>
                     <button type="reset" class="reset-btn">
                         پاک کردن فرم
@@ -547,17 +693,37 @@
         <footer>
             <div class="footer-content">
                 <div class="footer-brand">
-                    <strong>Abolfazl Charkhtab</strong>
-                    <span>طراحی و توسعه با معماری مدرن وب</span>
+                    <div class="logo">
+                        <span class="logo-orb"></span>
+                        <span>Abolfazl<span class="mono accent-text">.dev</span></span>
+                    </div>
+                    <p>طراحی و پیاده‌سازی شده با استانداردهای مدرن رابط کاربری</p>
                 </div>
-                <p class="copyright">
-                    © 2026 تمامی حقوق محفوظ است | Crafted with <span class="mono">HTML5 &amp; CSS3</span>
-                </p>
+
+                <div class="footer-right">
+                    <a href="#home" class="back-to-top">بازگشت به بالا ↑</a>
+                    <p class="copyright">© 2026 ابوالفضل چرخ‌تاب — تمامی حقوق محفوظ است</p>
+                </div>
             </div>
         </footer>
 
     </div>
-    <!-- END OF PROTECTED WEBSITE -->
+
+    <!-- ============================= -->
+    <!-- PROJECT DETAILS MODAL -->
+    <!-- ============================= -->
+    <div class="modal-backdrop" id="project-modal" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="modal-close" aria-label="بستن">✕</button>
+            <span class="section-tag mono" id="modal-role">PROJECT DETAILS</span>
+            <h3 id="modal-title">عنوان پروژه</h3>
+            <p id="modal-desc">توضیحات پروژه</p>
+            <div class="modal-stack-box">
+                <span class="mono">TECH STACK:</span>
+                <div class="tech-tags mono" id="modal-tags"></div>
+            </div>
+        </div>
+    </div>
 
     <script src="auth.js"></script>
     <script src="script.js"></script>
