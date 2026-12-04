@@ -1,10 +1,10 @@
-const CACHE_NAME = 'abolfazl-pwa-v6';
+const CACHE_NAME = 'abolfazl-pwa-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css',
-  './script.js',
-  './auth.js',
+  './style.css?v=7',
+  './script.js?v=7',
+  './auth.js?v=7',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -49,8 +49,8 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
-    const fetchPromise = fetch(request).then((response) => {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    const fetchPromise = fetch(request, { cache: 'no-cache' }).then((response) => {
       if (response && response.ok) {
         cache.put(request, response.clone());
       }
