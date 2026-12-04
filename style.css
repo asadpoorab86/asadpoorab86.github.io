@@ -641,8 +641,8 @@ header {
 .hero {
     max-width: var(--container-max);
     margin: auto;
-    min-height: calc(100vh - 115px);
-    padding: 46px 5%;
+    min-height: clamp(540px, 74vh, 690px);
+    padding: 36px 5% 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -713,7 +713,7 @@ header {
     align-items: center;
     gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: 38px;
+    margin-bottom: 34px;
 }
 
 .btn {
@@ -886,7 +886,7 @@ header {
 /* =========================================
    8. SECTIONS & HEADERS
    ========================================= */
-.section { padding: 76px 5%; }
+.section { padding: 72px 5%; }
 
 .alt-section {
     background: rgba(6, 11, 25, 0.62);
@@ -2186,7 +2186,15 @@ footer {
 
     #menu-toggle:checked ~ .nav-links { display: flex; }
 
-    .hero { flex-direction: column-reverse; text-align: center; padding-top: 32px; gap: 36px; }
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        min-height: auto;
+        padding-top: 28px;
+        padding-bottom: 44px;
+        gap: 34px;
+    }
+
     .hero-actions, .hero-stats { justify-content: center; }
     .bento-bio, .bento-clock, .bento-terminal, .bento-code { grid-column: span 12; }
     .cards, .projects-grid { grid-template-columns: repeat(2, 1fr); }
