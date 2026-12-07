@@ -1,13 +1,16 @@
-const CACHE_NAME = 'abolfazl-pwa-v10';
+const CACHE_NAME = 'abolfazl-pwa-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
   './casino.html',
+  './chat.html',
   './style.css?v=8',
   './casino.css?v=1',
+  './chat.css?v=1',
   './script.js?v=8',
   './casino.js?v=1',
-  './auth.js?v=10',
+  './chat.js?v=1',
+  './auth.js?v=11',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
