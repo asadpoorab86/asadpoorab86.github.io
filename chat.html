@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="cyan">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#02040a">
+    <meta name="description" content="پیام‌رسان رمزنگاری‌شده ابوالفضل چرخ‌تاب - ارتباط زنده P2P و اتاق گفتگو">
+
+    <title>Abolfazl.chat | پیام‌رسان رمزنگاری‌شده</title>
+
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="chat.css?v=1">
+</head>
+
+<body>
+
+    <!-- Ambient Layers -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <canvas id="chat-bg-canvas" aria-hidden="true"></canvas>
+    <div class="aurora-mesh mesh-1" aria-hidden="true"></div>
+    <div class="aurora-mesh mesh-2" aria-hidden="true"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-box" class="toast-box" aria-live="polite"></div>
+
+    <!-- Top Floating Navbar -->
+    <header class="chat-header">
+        <nav class="chat-navbar">
+            <div class="nav-right-group">
+                <a href="index.html" class="back-home-btn" title="بازگشت به پورتفولیو اصلی">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                    <span>بازگشت به سایت</span>
+                </a>
+
+                <div class="brand-title">
+                    <span class="logo-orb"></span>
+                    <span>Abolfazl<span class="mono accent-text">.chat</span></span>
+                </div>
+            </div>
+
+            <div class="nav-left-group">
+                <!-- Network Node Status -->
+                <div class="node-status-pill mono" id="conn-status-pill">
+                    <span class="status-dot" id="conn-status-dot"></span>
+                    <span id="conn-status-text">INITIALIZING...</span>
+                </div>
+
+                <!-- 4-Theme Switcher -->
+                <div class="theme-switcher" title="تغییر پالت رنگی">
+                    <button type="button" class="theme-dot active" data-set-theme="cyan" aria-label="فیروزه‌ای"></button>
+                    <button type="button" class="theme-dot" data-set-theme="emerald" aria-label="زمردی"></button>
+                    <button type="button" class="theme-dot" data-set-theme="violet" aria-label="بنفش"></button>
+                    <button type="button" class="theme-dot" data-set-theme="gold" aria-label="طلایی"></button>
+                </div>
+
+                <!-- Audio Toggle -->
+                <button type="button" id="sound-toggle-btn" class="icon-action-btn active" title="افکت صوتی پیام‌ها">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Messenger Shell -->
+    <main class="chat-main">
+        <div class="chat-layout">
+
+            <!-- Sidebar: Identity, Node ID & Conversations -->
+            <aside class="chat-sidebar">
+
+                <!-- User Profile Card -->
+                <div class="sidebar-card">
+                    <div class="card-mini-label mono">01 // YOUR IDENTITY</div>
+                    <div class="identity-row">
+                        <input
+                            type="text"
+                            id="user-name-input"
+                            maxlength="24"
+                            placeholder="نام نمایشی شما..."
+                            aria-label="نام نمایشی"
+                        >
+                        <button type="button" id="save-name-btn" class="mini-accent-btn">ثبت</button>
+                    </div>
+                </div>
+
+                <!-- P2P Node Connection Card -->
+                <div class="sidebar-card">
+                    <div class="card-mini-label mono">02 // DIRECT P2P NODE</div>
+                    <div class="my-id-box">
+                        <span class="id-caption">شناسه اختصاصی شما:</span>
+                        <strong class="mono accent-text" id="my-peer-id" dir="ltr">---</strong>
+                    </div>
+
+                    <div class="id-actions-row">
+                        <button type="button" id="copy-id-btn" class="secondary-pill-btn">
+                            <span>کپی شناسه</span>
+                        </button>
+                        <button type="button" id="copy-link-btn" class="secondary-pill-btn">
+                            <span>لینک دعوت مستقیم</span>
+                        </button>
+                    </div>
+
+                    <form id="connect-peer-form" class="connect-form">
+                        <input
+                            type="text"
+                            id="target-peer-input"
+                            placeholder="شناسه دوست (مثلاً ABOL-4821)"
+                            dir="ltr"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="connect-peer-btn" class="connect-btn">
+                            <span>اتصال</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Conversations & Rooms -->
+                <div class="sidebar-card contacts-card">
+                    <div class="card-mini-label mono">03 // CHANNELS &amp; PEERS</div>
+                    <div class="contacts-list" id="contacts-list"></div>
+                </div>
+
+            </aside>
+
+            <!-- Active Conversation Viewport -->
+            <section class="chat-viewport">
+
+                <!-- Chat Top Header -->
+                <div class="viewport-header">
+                    <div class="peer-meta">
+                        <div class="peer-avatar" id="active-chat-avatar">🌐</div>
+                        <div>
+                            <h2 id="active-chat-title">اتاق عمومی Abolfazl.os</h2>
+                            <span class="peer-sub" id="active-chat-subtitle">همگام‌سازی زنده بین تب‌ها و کاربران متصل</span>
+                        </div>
+                    </div>
+
+                    <div class="viewport-actions">
+                        <button type="button" id="disconnect-peer-btn" class="danger-pill-btn" hidden>
+                            قطع اتصال
+                        </button>
+                        <button type="button" id="clear-chat-btn" class="secondary-pill-btn" title="پاک کردن تاریخچه این گفتگو">
+                            پاک کردن چت
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages Feed -->
+                <div class="messages-feed" id="chat-messages" aria-live="polite"></div>
+
+                <!-- Live Typing Indicator -->
+                <div class="typing-bar" id="typing-indicator" hidden>
+                    <span class="typing-dots"><i></i><i></i><i></i></span>
+                    <span id="typing-user-text">طرف مقابل در حال نوشتن است...</span>
+                </div>
+
+                <!-- Quick Emoji Bar -->
+                <div class="emoji-strip" aria-label="شکلک‌های سریع">
+                    <button type="button" class="emoji-btn" data-emoji="👋">👋</button>
+                    <button type="button" class="emoji-btn" data-emoji="🚀">🚀</button>
+                    <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+                    <button type="button" class="emoji-btn" data-emoji="💻">💻</button>
+                    <button type="button" class="emoji-btn" data-emoji="😂">😂</button>
+                    <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+                    <button type="button" class="emoji-btn" data-emoji="👍">👍</button>
+                    <button type="button" class="emoji-btn" data-emoji="🎯">🎯</button>
+                </div>
+
+                <!-- Message Composer -->
+                <form class="composer-bar" id="chat-form">
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="پیام خود را بنویسید..."
+                        autocomplete="off"
+                        maxlength="1000"
+                    >
+                    <button type="submit" id="send-msg-btn" class="send-btn" aria-label="ارسال پیام">
+                        <span>ارسال</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="chat-footer">
+        <p class="mono">ABOLFAZL.OS ENCRYPTED MESSENGER • WEBRTC P2P &amp; REALTIME CHANNEL</p>
+    </footer>
+
+    <!-- PeerJS for Free Direct Cross-Device Chat on GitHub Pages -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="chat.js?v=1"></script>
+</body>
+</html>
