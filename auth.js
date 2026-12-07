@@ -1,11 +1,13 @@
 /* =========================================
-   Website Dual-Key Password & Boot Auth
+   Website Triple-Key Password & Boot Auth
    1234 -> Main Portfolio
    5678 -> Secret Cyber Casino Lounge
+   0000 -> Encrypted Cyber Messenger
    ========================================= */
 
 const WEBSITE_PASSWORD = "1234";
 const CASINO_PASSWORD = "5678";
+const CHAT_PASSWORD = "0000";
 const SESSION_KEY = "abolfazl_authenticated";
 
 const loginScreen = document.getElementById("login-screen");
@@ -31,8 +33,9 @@ loginForm.addEventListener("submit", function (event) {
     const errorMessage = document.getElementById("login-error");
     const enteredCode = passwordInput.value.trim();
 
-    if (enteredCode === WEBSITE_PASSWORD || enteredCode === CASINO_PASSWORD) {
+    if (enteredCode === WEBSITE_PASSWORD || enteredCode === CASINO_PASSWORD || enteredCode === CHAT_PASSWORD) {
         const isCasinoRoute = (enteredCode === CASINO_PASSWORD);
+        const isChatRoute = (enteredCode === CHAT_PASSWORD);
         sessionStorage.setItem(SESSION_KEY, "true");
         errorMessage.textContent = "";
         passwordInput.value = "";
@@ -43,17 +46,26 @@ loginForm.addEventListener("submit", function (event) {
             loginFormView.hidden = true;
             bootSequenceView.hidden = false;
 
-            const steps = isCasinoRoute
-                ? [
+            let steps;
+            if (isCasinoRoute) {
+                steps = [
                     { p: "35%", text: "Verifying VIP Override Key..." },
                     { p: "75%", text: "Unlocking Secret Cyber Casino Lounge..." },
                     { p: "100%", text: "Redirecting to VIP Arena..." }
-                ]
-                : [
+                ];
+            } else if (isChatRoute) {
+                steps = [
+                    { p: "35%", text: "Establishing Encrypted Socket..." },
+                    { p: "75%", text: "Connecting to Abolfazl.chat P2P Relay..." },
+                    { p: "100%", text: "Access Granted. Entering Messenger..." }
+                ];
+            } else {
+                steps = [
                     { p: "35%", text: "Verifying Cryptographic Key..." },
                     { p: "75%", text: "Mounting Geo-Radar, CLI & Arcade Modules..." },
                     { p: "100%", text: "Access Granted. Welcome Abolfazl!" }
                 ];
+            }
 
             steps.forEach((step, idx) => {
                 setTimeout(() => {
@@ -65,6 +77,10 @@ loginForm.addEventListener("submit", function (event) {
             setTimeout(() => {
                 if (isCasinoRoute) {
                     window.location.href = "casino.html";
+                    return;
+                }
+                if (isChatRoute) {
+                    window.location.href = "chat.html";
                     return;
                 }
 
@@ -80,6 +96,8 @@ loginForm.addEventListener("submit", function (event) {
         } else {
             if (isCasinoRoute) {
                 window.location.href = "casino.html";
+            } else if (isChatRoute) {
+                window.location.href = "chat.html";
             } else {
                 document.body.classList.add("authenticated");
             }
