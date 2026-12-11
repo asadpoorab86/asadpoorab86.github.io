@@ -1186,6 +1186,8 @@ cmdItems.forEach(item => {
             applyTheme(action.replace("theme:", ""));
         } else if (action === "matrix") {
             toggleMatrixMode();
+        } else if (action === "desktop") {
+            if (typeof window.openDesktopMode === "function") window.openDesktopMode();
         } else if (action === "lock") {
             document.getElementById("lock-site-btn")?.click();
         }

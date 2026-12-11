@@ -36,7 +36,7 @@
     var input = root.querySelector(".ab-assistant__input");
     var greeted = false;
 
-    var quickQuestions = ["مهارت‌ها چیه؟", "پروژه‌ها رو نشون بده", "پومودورو", "جعبه‌ابزار", "تم طلایی", "بخش‌های خصوصی"];
+    var quickQuestions = ["مهارت‌ها چیه؟", "پروژه‌ها رو نشون بده", "حالت دسکتاپ", "پومودورو", "جعبه‌ابزار", "تم طلایی", "بخش‌های خصوصی"];
 
     function addMessage(text, sender) {
         var bubble = document.createElement("div");
@@ -144,6 +144,14 @@
     function answer(rawText) {
         var text = normalize(rawText);
 
+        if (hasAny(text, ["حالت دسکتاپ", "دسکتاپ", "desktop mode", "desktop"])) {
+            window.setTimeout(function () {
+                closePanel();
+                if (typeof window.openDesktopMode === "function") window.openDesktopMode();
+            }, 900);
+            return "حالت دسکتاپ Abolfazl.os رو برات باز می‌کنم 🖥️\nاونجا می‌تونی برنامه‌ها رو مثل یه سیستم‌عامل داخل مرورگر باز و جابه‌جا کنی.";
+        }
+
         /* Public student tools. Password generation is not a request for a site code. */
         if (hasAny(text, ["پومودورو", "pomodoro", "تایمر تمرکز", "جعبه ابزار", "ابزار دانشجویی", "ابزارها"])) {
             if (typeof window.openStudentTool === "function") window.openStudentTool("pomodoro");
@@ -240,7 +248,7 @@
             return "چرا برنامه‌نویس‌ها تاریکی رو دوست دارن؟\nچون Light Mode باگ‌ها رو بیشتر نشون می‌ده 😄";
         }
         if (hasAny(text, ["کمک", "چه کار", "چیکار میکنی", "چی کار میکنی", "راهنما", "help"])) {
-            return "می‌تونم:\n• درباره ابوالفضل، مهارت‌ها، تحصیل و پروژه‌هاش بگم\n• توی بخش‌های عمومی سایت جابه‌جات کنم\n• تم سایت رو عوض کنم\n• ساعت و تاریخ رو بگم\nمثلاً بپرس: «پروژه‌ها رو نشون بده» یا بگو: «تم بنفش».";
+            return "می‌تونم:\n• درباره ابوالفضل، مهارت‌ها، تحصیل و پروژه‌هاش بگم\n• توی بخش‌های عمومی سایت جابه‌جات کنم\n• حالت دسکتاپ Abolfazl.os رو باز کنم\n• تم سایت رو عوض کنم\n• ساعت و تاریخ رو بگم\nمثلاً بپرس: «پروژه‌ها رو نشون بده» یا بگو: «تم بنفش».";
         }
         if (hasAny(text, ["سلام", "درود", "hello", "hi"])) {
             return "سلام! خوش اومدی به Abolfazl.os 👋\nدوست داری اول مهارت‌ها رو ببینی یا پروژه‌ها رو؟";

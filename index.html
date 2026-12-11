@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="style.css?v=8">
     <link rel="stylesheet" href="assistant.css?v=1">
     <link rel="stylesheet" href="tools.css?v=1">
+    <link rel="stylesheet" href="desktop.css?v=1">
 
     <!-- Goftino Widget -->
     <script type="text/javascript">
@@ -160,6 +161,11 @@
                 </ul>
 
                 <div class="nav-controls">
+                    <!-- Desktop Mode Trigger -->
+                    <button type="button" id="desktop-open-btn" class="desktop-launch" title="ورود به حالت دسکتاپ Abolfazl.os">
+                        <span aria-hidden="true">🖥️</span><span>حالت دسکتاپ</span>
+                    </button>
+
                     <!-- Command Palette Trigger -->
                     <button type="button" id="cmd-open-btn" class="cmd-trigger" title="پالت دستورات سریع (Ctrl+K)">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1134,6 +1140,7 @@
                 <button type="button" class="cmd-item" data-action="goto:#arcade"><span>اجرای مینی‌گیم مار سایبری</span><span class="mono">GAME</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#tools"><span>جعبه‌ابزار دانشجویی و پومودورو</span><span class="mono">TOOLS</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#contact"><span>تکمیل فرم اطلاعات دانشجو</span><span class="mono">FORM</span></button>
+                <button type="button" class="cmd-item" data-action="desktop"><span>ورود به حالت دسکتاپ Abolfazl.os</span><span class="mono">DESKTOP</span></button>
                 <button type="button" class="cmd-item" data-action="theme:gold"><span>تغییر تم به طلایی سلطنتی (Solar Gold)</span><span class="mono">THEME</span></button>
                 <button type="button" class="cmd-item" data-action="theme:cyan"><span>تغییر تم به فیروزه‌ای سایبری (Cyber Cyan)</span><span class="mono">THEME</span></button>
                 <button type="button" class="cmd-item" data-action="matrix"><span>اجرای افکت باران ماتریکس در پس‌زمینه</span><span class="mono">FX</span></button>
@@ -1143,9 +1150,10 @@
     </div>
 
     <script src="auth.js?v=11"></script>
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
     <script src="tools.js?v=1"></script>
-    <script src="assistant.js?v=2"></script>
+    <script src="desktop.js?v=1"></script>
+    <script src="assistant.js?v=3"></script>
 
     <!-- SERVICE WORKER -->
     <script>
