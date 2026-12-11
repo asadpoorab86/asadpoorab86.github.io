@@ -36,7 +36,7 @@
     var input = root.querySelector(".ab-assistant__input");
     var greeted = false;
 
-    var quickQuestions = ["مهارت‌ها چیه؟", "پروژه‌ها رو نشون بده", "درباره ابوالفضل", "تم طلایی", "بخش‌های خصوصی"];
+    var quickQuestions = ["مهارت‌ها چیه؟", "پروژه‌ها رو نشون بده", "پومودورو", "جعبه‌ابزار", "تم طلایی", "بخش‌های خصوصی"];
 
     function addMessage(text, sender) {
         var bubble = document.createElement("div");
@@ -143,6 +143,28 @@
 
     function answer(rawText) {
         var text = normalize(rawText);
+
+        /* Public student tools. Password generation is not a request for a site code. */
+        if (hasAny(text, ["پومودورو", "pomodoro", "تایمر تمرکز", "جعبه ابزار", "ابزار دانشجویی", "ابزارها"])) {
+            if (typeof window.openStudentTool === "function") window.openStudentTool("pomodoro");
+            goToSection("tools");
+            return "جعبه‌ابزار دانشجویی رو برات باز می‌کنم 🧰\nتوش تایمر پومودورو، رمزساز امن، تست سرعت تایپ و محاسبه معدل هست.";
+        }
+        if (hasAny(text, ["رمزساز", "رمز بساز", "رمز عبور بساز", "پسورد بساز", "ساخت رمز"])) {
+            if (typeof window.openStudentTool === "function") window.openStudentTool("password");
+            goToSection("tools");
+            return "رمزساز امن جعبه‌ابزار رو برات باز می‌کنم 🔐";
+        }
+        if (hasAny(text, ["تست تایپ", "سرعت تایپ", "تایپ"])) {
+            if (typeof window.openStudentTool === "function") window.openStudentTool("typing");
+            goToSection("tools");
+            return "تست سرعت تایپ فارسی رو برات باز می‌کنم ⌨️";
+        }
+        if (hasAny(text, ["معدل", "محاسبه نمره", "gpa"])) {
+            if (typeof window.openStudentTool === "function") window.openStudentTool("gpa");
+            goToSection("tools");
+            return "محاسبه‌گر معدل رو برات باز می‌کنم 🎓";
+        }
 
         /* Private areas first: never reveal a code and never open them directly. */
         if (hasAny(text, ["کازینو", "casino", "چت خصوصی", "پیام رسان", "پیامرسان", "بخش خصوصی", "بخش های خصوصی", "private"])) {
