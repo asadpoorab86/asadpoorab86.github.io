@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abolfazl-pwa-v12';
+const CACHE_NAME = 'abolfazl-pwa-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,9 @@ const CORE_ASSETS = [
   './chat.js?v=1',
   './auth.js?v=11',
   './assistant.css?v=1',
-  './assistant.js?v=1',
+  './assistant.js?v=2',
+  './tools.css?v=1',
+  './tools.js?v=1',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'

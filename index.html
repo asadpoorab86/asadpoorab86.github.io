@@ -24,6 +24,7 @@
 
     <link rel="stylesheet" href="style.css?v=8">
     <link rel="stylesheet" href="assistant.css?v=1">
+    <link rel="stylesheet" href="tools.css?v=1">
 
     <!-- Goftino Widget -->
     <script type="text/javascript">
@@ -154,6 +155,7 @@
                     <li><a href="#projects" class="nav-link">پروژه‌ها</a></li>
                     <li><a href="#location" class="nav-link">لوکیشن</a></li>
                     <li><a href="#arcade" class="nav-link">مینی‌گیم</a></li>
+                    <li><a href="#tools" class="nav-link">جعبه‌ابزار</a></li>
                     <li><a href="#contact" class="nav-link">ثبت اطلاعات</a></li>
                 </ul>
 
@@ -813,11 +815,111 @@
         </section>
 
         <!-- ============================= -->
+        <!-- STUDENT TOOLBOX               -->
+        <!-- ============================= -->
+        <section class="section" id="tools">
+            <div class="section-header reveal">
+                <span class="section-tag mono">08 // STUDENT TOOLBOX</span>
+                <h2 class="section-title">جعبه‌ابزار دانشجویی</h2>
+                <p class="section-subtitle">ابزارهای کاربردی تمرکز، امنیت، تایپ و محاسبه معدل؛ همه داخل مرورگر و بدون ارسال اطلاعات به سرور</p>
+            </div>
+
+            <div class="ab-tools spotlight-card reveal" id="student-toolbox">
+                <div class="ab-tools__tabs" role="tablist" aria-label="ابزارهای دانشجویی">
+                    <button type="button" class="ab-tools__tab is-active" data-tool="pomodoro" role="tab" aria-selected="true">🍅 پومودورو</button>
+                    <button type="button" class="ab-tools__tab" data-tool="password" role="tab" aria-selected="false">🔐 رمزساز</button>
+                    <button type="button" class="ab-tools__tab" data-tool="typing" role="tab" aria-selected="false">⌨️ تست تایپ</button>
+                    <button type="button" class="ab-tools__tab" data-tool="gpa" role="tab" aria-selected="false">🎓 محاسبه معدل</button>
+                </div>
+
+                <div class="ab-tools__panel" data-panel="pomodoro">
+                    <div class="ab-tools__grid">
+                        <div>
+                            <h3 class="ab-tools__title">تایمر تمرکز پومودورو</h3>
+                            <p class="ab-tools__desc">۲۵ دقیقه روی یک کار تمرکز کن، بعد ۵ دقیقه استراحت کن. بعد از چهار دور تمرکز، استراحت طولانی ۱۵ دقیقه‌ای شروع می‌شود.</p>
+                            <div class="ab-tools__row">
+                                <label for="pomodoro-focus-minutes">مدت تمرکز:</label>
+                                <select id="pomodoro-focus-minutes">
+                                    <option value="15">۱۵ دقیقه</option>
+                                    <option value="25" selected>۲۵ دقیقه</option>
+                                    <option value="50">۵۰ دقیقه</option>
+                                </select>
+                            </div>
+                            <div class="ab-tools__stats">
+                                <div class="ab-tools__stat"><strong id="pomodoro-cycles">۰</strong><span>دور این نشست</span></div>
+                                <div class="ab-tools__stat"><strong id="pomodoro-today">۰</strong><span>دورهای امروز</span></div>
+                                <div class="ab-tools__stat"><strong>۴</strong><span>دور تا استراحت طولانی</span></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="ab-tools__timer" id="pomodoro-time">25:00</div>
+                            <div class="ab-tools__mode" id="pomodoro-mode">🎯 زمان تمرکز • متوقف</div>
+                            <div class="ab-tools__progress"><div class="ab-tools__progress-bar" id="pomodoro-progress-bar"></div></div>
+                            <div class="ab-tools__row ab-tools__row--center">
+                                <button type="button" class="ab-tools__btn ab-tools__btn--primary" id="pomodoro-toggle">شروع</button>
+                                <button type="button" class="ab-tools__btn" id="pomodoro-reset">از اول</button>
+                                <button type="button" class="ab-tools__btn" id="pomodoro-skip">رد کردن مرحله</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-tools__panel" data-panel="password" hidden>
+                    <h3 class="ab-tools__title">رمزساز امن</h3>
+                    <p class="ab-tools__desc">رمزها با مولد تصادفی امن مرورگر ساخته می‌شوند و هیچ‌جا ذخیره یا ارسال نمی‌شوند.</p>
+                    <input class="ab-tools__output" id="password-output" type="text" readonly aria-label="رمز ساخته‌شده">
+                    <div class="ab-tools__range-row">
+                        <label for="password-length">طول رمز: <strong id="password-length-value">۱۶</strong></label>
+                        <input id="password-length" type="range" min="8" max="32" value="16">
+                    </div>
+                    <div class="ab-tools__checks">
+                        <label><input type="checkbox" id="password-upper" checked> حروف بزرگ</label>
+                        <label><input type="checkbox" id="password-lower" checked> حروف کوچک</label>
+                        <label><input type="checkbox" id="password-numbers" checked> عدد</label>
+                        <label><input type="checkbox" id="password-symbols" checked> نماد</label>
+                    </div>
+                    <div class="ab-tools__row">
+                        <button type="button" class="ab-tools__btn ab-tools__btn--primary" id="password-generate">ساخت رمز جدید</button>
+                        <button type="button" class="ab-tools__btn" id="password-copy">کپی رمز</button>
+                    </div>
+                    <div class="ab-tools__result" id="password-strength" aria-live="polite"></div>
+                </div>
+
+                <div class="ab-tools__panel" data-panel="typing" hidden>
+                    <h3 class="ab-tools__title">تست سرعت تایپ فارسی</h3>
+                    <p class="ab-tools__desc">با اولین حرفی که تایپ کنی، تایمر ۳۰ ثانیه‌ای شروع می‌شود. سرعتت بر اساس کلمه در دقیقه و دقت تایپ محاسبه می‌شود.</p>
+                    <div class="ab-tools__sentence" id="typing-sentence"></div>
+                    <textarea class="ab-tools__typing" id="typing-input" placeholder="اینجا تایپ کن..." aria-label="متن تایپ شما"></textarea>
+                    <div class="ab-tools__stats">
+                        <div class="ab-tools__stat"><strong id="typing-time">۳۰</strong><span>ثانیه باقی‌مانده</span></div>
+                        <div class="ab-tools__stat"><strong id="typing-wpm">۰</strong><span>کلمه در دقیقه</span></div>
+                        <div class="ab-tools__stat"><strong id="typing-accuracy">۱۰۰٪</strong><span>دقت تایپ</span></div>
+                    </div>
+                    <div class="ab-tools__row" style="margin-top:18px">
+                        <button type="button" class="ab-tools__btn ab-tools__btn--primary" id="typing-new">جمله جدید</button>
+                        <button type="button" class="ab-tools__btn" id="typing-reset">شروع دوباره</button>
+                    </div>
+                </div>
+
+                <div class="ab-tools__panel" data-panel="gpa" hidden>
+                    <h3 class="ab-tools__title">محاسبه معدل ترم</h3>
+                    <p class="ab-tools__desc">نام درس، تعداد واحد و نمره از ۲۰ را وارد کن؛ معدل وزنی به‌صورت زنده محاسبه می‌شود.</p>
+                    <div id="gpa-rows"></div>
+                    <div class="ab-tools__row">
+                        <button type="button" class="ab-tools__btn ab-tools__btn--primary" id="gpa-add">افزودن درس</button>
+                        <button type="button" class="ab-tools__btn" id="gpa-clear">پاک کردن همه</button>
+                    </div>
+                    <div class="ab-tools__result" id="gpa-result" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= -->
         <!-- STUDENT REGISTRATION PORTAL   -->
         <!-- ============================= -->
         <section class="section alt-section contact-section" id="contact">
             <div class="section-header reveal">
-                <span class="section-tag mono">08 // STUDENT PORTAL</span>
+                <span class="section-tag mono">09 // STUDENT PORTAL</span>
                 <h2 class="section-title">فرم اطلاعات دانشجو</h2>
                 <p class="section-subtitle">لطفاً جهت ثبت اطلاعات در سامانه، فرم زیر را تکمیل نمایید</p>
             </div>
@@ -1030,6 +1132,7 @@
                 <button type="button" class="cmd-item" data-action="goto:#projects"><span>بررسی پروژه‌های منتخب</span><span class="mono">PROJECTS</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#location"><span>رادار موقعیت مکانی و نقشه سیلیکون ولی</span><span class="mono">MAP</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#arcade"><span>اجرای مینی‌گیم مار سایبری</span><span class="mono">GAME</span></button>
+                <button type="button" class="cmd-item" data-action="goto:#tools"><span>جعبه‌ابزار دانشجویی و پومودورو</span><span class="mono">TOOLS</span></button>
                 <button type="button" class="cmd-item" data-action="goto:#contact"><span>تکمیل فرم اطلاعات دانشجو</span><span class="mono">FORM</span></button>
                 <button type="button" class="cmd-item" data-action="theme:gold"><span>تغییر تم به طلایی سلطنتی (Solar Gold)</span><span class="mono">THEME</span></button>
                 <button type="button" class="cmd-item" data-action="theme:cyan"><span>تغییر تم به فیروزه‌ای سایبری (Cyber Cyan)</span><span class="mono">THEME</span></button>
@@ -1041,7 +1144,8 @@
 
     <script src="auth.js?v=11"></script>
     <script src="script.js?v=8"></script>
-    <script src="assistant.js?v=1"></script>
+    <script src="tools.js?v=1"></script>
+    <script src="assistant.js?v=2"></script>
 
     <!-- SERVICE WORKER -->
     <script>
