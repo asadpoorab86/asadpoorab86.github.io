@@ -144,6 +144,30 @@
     function answer(rawText) {
         var text = normalize(rawText);
 
+        var desktopApps = [
+            [["فایل اکسپلورر", "اکسپلورر", "file explorer", "پوشه ها", "پوشه‌ها"], "explorer", "File Explorer"],
+            [["تنظیمات دسکتاپ", "تنظیمات", "پس زمینه دسکتاپ", "پس‌زمینه دسکتاپ"], "settings", "تنظیمات دسکتاپ"],
+            [["یادداشت", "نت برداری", "نت‌برداری", "notes"], "notes", "یادداشت‌ها"],
+            [["تقویم", "ساعت جهانی", "calendar"], "calendar", "تقویم"],
+            [["ماشین حساب", "ماشین‌حساب", "calculator"], "calculator", "ماشین‌حساب"],
+            [["اب و هوا", "آب و هوا", "آب‌وهوا", "هوا چطوره", "weather"], "weather", "آب‌وهوا"],
+            [["وضعیت سیستم", "مشخصات سیستم", "system monitor"], "system", "وضعیت سیستم"]
+        ];
+        for (var appIndex = 0; appIndex < desktopApps.length; appIndex += 1) {
+            if (hasAny(text, desktopApps[appIndex][0])) {
+                (function (appId) {
+                    window.setTimeout(function () {
+                        closePanel();
+                        if (typeof window.openDesktopMode === "function") window.openDesktopMode();
+                        window.setTimeout(function () {
+                            if (typeof window.openDesktopApp === "function") window.openDesktopApp(appId);
+                        }, 900);
+                    }, 700);
+                })(desktopApps[appIndex][1]);
+                return "برنامه «" + desktopApps[appIndex][2] + "» رو داخل حالت دسکتاپ برات باز می‌کنم 🖥️";
+            }
+        }
+
         if (hasAny(text, ["حالت دسکتاپ", "دسکتاپ", "desktop mode", "desktop"])) {
             window.setTimeout(function () {
                 closePanel();
@@ -248,7 +272,7 @@
             return "چرا برنامه‌نویس‌ها تاریکی رو دوست دارن؟\nچون Light Mode باگ‌ها رو بیشتر نشون می‌ده 😄";
         }
         if (hasAny(text, ["کمک", "چه کار", "چیکار میکنی", "چی کار میکنی", "راهنما", "help"])) {
-            return "می‌تونم:\n• درباره ابوالفضل، مهارت‌ها، تحصیل و پروژه‌هاش بگم\n• توی بخش‌های عمومی سایت جابه‌جات کنم\n• حالت دسکتاپ Abolfazl.os رو باز کنم\n• تم سایت رو عوض کنم\n• ساعت و تاریخ رو بگم\nمثلاً بپرس: «پروژه‌ها رو نشون بده» یا بگو: «تم بنفش».";
+            return "می‌تونم:\n• درباره ابوالفضل، مهارت‌ها، تحصیل و پروژه‌هاش بگم\n• توی بخش‌های عمومی سایت جابه‌جات کنم\n• حالت دسکتاپ و برنامه‌هاش مثل File Explorer، یادداشت، تقویم و آب‌وهوا رو باز کنم\n• تم سایت رو عوض کنم\n• ساعت و تاریخ رو بگم\nمثلاً بپرس: «پروژه‌ها رو نشون بده» یا بگو: «تم بنفش».";
         }
         if (hasAny(text, ["سلام", "درود", "hello", "hi"])) {
             return "سلام! خوش اومدی به Abolfazl.os 👋\nدوست داری اول مهارت‌ها رو ببینی یا پروژه‌ها رو؟";
