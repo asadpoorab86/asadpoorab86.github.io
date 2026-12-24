@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abolfazl-pwa-v16';
+const CACHE_NAME = 'abolfazl-pwa-v17';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -59,9 +59,32 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const isCodeAsset = /\.(?:html|js|css|json)$/.test(url.pathname) ||
+    ['document', 'script', 'style'].includes(request.destination);
+
+  if (isCodeAsset) {
+    // Network-first for code so visitors always get the latest version;
+    // the cache is only an offline fallback.
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response && response.ok) {
+          cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        return (await cache.match(request)) ||
+          (await cache.match(request, { ignoreSearch: true })) ||
+          Response.error();
+      }
+    })());
+    return;
+  }
+
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request, { ignoreSearch: true });
+    const cached = await cache.match(request);
     const fetchPromise = fetch(request, { cache: 'no-cache' }).then((response) => {
       if (response && response.ok) {
         cache.put(request, response.clone());

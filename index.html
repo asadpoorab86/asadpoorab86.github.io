@@ -1158,12 +1158,37 @@
     <!-- SERVICE WORKER -->
     <script>
         if ('serviceWorker' in navigator) {
+            var hadController = !!navigator.serviceWorker.controller;
+            var swRefreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+                if (!hadController || swRefreshing) return;
+                try {
+                    if (sessionStorage.getItem('abolfazl-sw-reloaded') === '17') return;
+                    sessionStorage.setItem('abolfazl-sw-reloaded', '17');
+                } catch (e) { /* storage unavailable; reload once anyway */ }
+                swRefreshing = true;
+                window.location.reload();
+            });
             window.addEventListener('load', function () {
-                navigator.serviceWorker.register('./service-worker.js')
+                navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' })
+                    .then(function (registration) { return registration.update(); })
                     .catch(function (error) {
                         console.error('Service worker registration failed:', error);
                     });
             });
+            // One-time cleanup of caches left by older versions.
+            try {
+                if ('caches' in window && localStorage.getItem('abolfazl-cache-version') !== '17') {
+                    caches.keys()
+                        .then(function (keys) {
+                            return Promise.all(keys
+                                .filter(function (key) { return key !== 'abolfazl-pwa-v17'; })
+                                .map(function (key) { return caches.delete(key); }));
+                        })
+                        .then(function () { localStorage.setItem('abolfazl-cache-version', '17'); })
+                        .catch(function () { /* cleanup is best-effort */ });
+                }
+            } catch (e) { /* storage unavailable; skip cleanup */ }
         }
     </script>
 
