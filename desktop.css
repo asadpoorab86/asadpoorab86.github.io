@@ -783,7 +783,7 @@ body.ab-desktop-open #goftino_w {
 }
 
 @media (max-width: 760px) {
-    .desktop-launch span {
+    .desktop-launch span:last-child {
         display: none;
     }
 

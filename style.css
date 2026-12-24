@@ -2234,3 +2234,10 @@ footer {
 
 html { overflow-x: clip; }
 #home { overflow-x: clip; }
+
+@media (max-width: 768px) {
+    header { position: relative; z-index: 1000; }
+}
+.float-chip { direction: ltr; unicode-bidi: isolate; }
+.code-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+#geo-coords-readout { direction: ltr; unicode-bidi: isolate; display: inline-block; }
