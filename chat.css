@@ -711,7 +711,7 @@ body {
     background: rgba(255, 255, 255, 0.02);
     display: flex;
     gap: 6px;
-    overflow-x: auto;
+    flex-wrap: wrap;
 }
 
 .emoji-btn {

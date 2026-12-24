@@ -188,3 +188,10 @@
     from { opacity: 0; transform: translateY(10px) scale(0.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Hide floating buttons while the tour is running */
+body.tour-active .ab-assistant,
+body.tour-active [id*="goftino" i],
+body.tour-active iframe[src*="goftino" i] {
+    display: none !important;
+}

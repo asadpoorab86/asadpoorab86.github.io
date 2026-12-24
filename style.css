@@ -2226,3 +2226,8 @@ footer {
     .theme-dot { width: 11px; height: 11px; }
     .icon-action-btn { width: 29px; height: 29px; }
 }
+
+@media (max-width: 768px) {
+    header { position: static; padding: 0 3%; }
+    .navbar { background: rgba(7, 12, 26, 0.96); padding: 10px 14px; }
+}

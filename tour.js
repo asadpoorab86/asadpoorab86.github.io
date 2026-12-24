@@ -145,6 +145,7 @@
 
     function end() {
         active = false;
+        document.body.classList.remove("tour-active");
         markSeen();
         [overlay, spotlight, card].forEach(function (node) {
             if (node && node.parentNode) node.parentNode.removeChild(node);
@@ -167,6 +168,7 @@
         if (!document.body.classList.contains("authenticated")) return;
         active = true;
         current = 0;
+        document.body.classList.add("tour-active");
 
         overlay = el("div", "tour-overlay");
         spotlight = el("div", "tour-spotlight");
