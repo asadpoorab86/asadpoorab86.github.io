@@ -2256,4 +2256,6 @@ html { overflow-x: clip; }
     .navbar, .nav-controls { flex-wrap: wrap; }
 }
 
-html { scroll-padding-top: 110px; }
+@media (max-width: 768px) {
+  .section, section[id] { scroll-margin-top: 0; }
+}
