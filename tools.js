@@ -340,7 +340,7 @@
             var inputs = row.querySelectorAll("input");
             var units = parseFloat(inputs[1].value);
             var grade = parseFloat(inputs[2].value);
-            if (inputs[1].value === "" && inputs[2].value === "") return;
+            if (inputs[2].value === "") return;
             if (!(units > 0) || !(grade >= 0 && grade <= 20)) { valid = false; return; }
             totalUnits += units;
             weighted += units * grade;

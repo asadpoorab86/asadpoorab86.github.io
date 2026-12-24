@@ -1211,6 +1211,14 @@ function toEnglishDigits(str) {
         .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
+function isValidNationalCode(code) {
+    if (!/^\d{10}$/.test(code) || /^(\d)\1{9}$/.test(code)) return false;
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(code[i]) * (10 - i);
+    const r = sum % 11;
+    return Number(code[9]) === (r < 2 ? r : 11 - r);
+}
+
 function updateFormProgress() {
     if (!studentForm || !formProgressFill || !formProgressText) return;
     let filled = 0;
@@ -1220,7 +1228,7 @@ function updateFormProgress() {
         if (el && el.value.trim().length > 0) filled++;
     });
 
-    if (ncInput && ncInput.value.trim().length === 10) filled++;
+    if (ncInput && isValidNationalCode(ncInput.value.trim())) filled++;
 
     const genderChecked = studentForm.querySelector('input[name="gender"]:checked');
     if (genderChecked) filled++;
@@ -1235,7 +1243,7 @@ if (ncInput && ncStatus) {
         ncInput.value = toEnglishDigits(ncInput.value).replace(/\D/g, "").slice(0, 10);
         const len = ncInput.value.length;
         ncStatus.textContent = `${len} / 10`;
-        ncStatus.classList.toggle("valid", len === 10);
+        ncStatus.classList.toggle("valid", isValidNationalCode(ncInput.value));
     });
 }
 
@@ -1254,6 +1262,12 @@ if (studentForm) {
 
     studentForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+
+        if (ncInput && !isValidNationalCode(ncInput.value.trim())) {
+            showToast("کد ملی واردشده معتبر نیست؛ رقم‌های آن را بررسی کنید.");
+            ncInput.focus();
+            return;
+        }
 
         const submitBtn = studentForm.querySelector(".submit-btn");
         const submitSpan = submitBtn?.querySelector("span");
