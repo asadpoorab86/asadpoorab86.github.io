@@ -914,7 +914,7 @@ let snakeSpeedMs = 125;
         clearInterval(snakeLoopTimer);
         snakeLoopTimer = setTimeout(() => {
             snakeLoopTimer = setInterval(step, snakeSpeedMs);
-        }, 700);
+        }, 1500);
     };
 
     function setDirection(newDir) {
