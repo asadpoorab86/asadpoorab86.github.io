@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abolfazl-pwa-v36';
+const CACHE_NAME = 'abolfazl-pwa-v37';
 const CORE_ASSETS = [
   './',
   './index.html',
