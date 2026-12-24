@@ -1370,3 +1370,5 @@ body.ab-desktop-open #goftino_w {
         animation: none;
     }
 }
+
+body.ab-desktop-open .ab-assistant { display: none !important; }

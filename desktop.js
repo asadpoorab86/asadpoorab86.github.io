@@ -20,7 +20,7 @@
         { id: "calculator", title: "ماشین‌حساب", icon: "🧮", width: 460, height: 620 },
         { id: "weather", title: "آب‌وهوا", icon: "🌦️", width: 640, height: 560 },
         { id: "system", title: "وضعیت سیستم", icon: "📊", width: 680, height: 580 },
-        { id: "contact", title: "فرم اطلاعات", icon: "📝", width: 580, height: 450 },
+        { id: "contact", title: "فرم اطلاعات", icon: "✏️", width: 580, height: 450 },
         { id: "chat", title: "چت خصوصی", icon: "🔐", width: 520, height: 450 },
         { id: "gameroom", title: "گیم‌روم خصوصی", icon: "🎮", width: 520, height: 450 }
     ];
@@ -374,7 +374,7 @@
                 ["👤", "معرفی ابوالفضل", "پروفایل", "app:profile"],
                 ["⚡", "مهارت‌ها", "سند", "app:skills"],
                 ["🎓", "سوابق تحصیلی", "بخش سایت", "section:education"],
-                ["📝", "فرم اطلاعات دانشجو", "فرم", "section:contact"],
+                ["✏️", "فرم اطلاعات دانشجو", "فرم", "section:contact"],
                 ["🗒️", "یادداشت من", "ذخیره محلی", "app:notes"]
             ]}
         };

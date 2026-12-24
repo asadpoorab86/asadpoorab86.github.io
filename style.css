@@ -2255,3 +2255,5 @@ html { overflow-x: clip; }
 @media (min-width: 769px) and (max-width: 1400px) {
     .navbar, .nav-controls { flex-wrap: wrap; }
 }
+
+html { scroll-padding-top: 110px; }
