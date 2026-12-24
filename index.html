@@ -1169,7 +1169,7 @@
     <script src="tools.js?v=1"></script>
     <script src="desktop.js?v=3"></script>
     <script src="assistant.js?v=5"></script>
-    <script src="tour.js?v=2"></script>
+    <script src="tour.js?v=3"></script>
 
     <!-- SERVICE WORKER -->
     <script>
@@ -1179,8 +1179,8 @@
             navigator.serviceWorker.addEventListener('controllerchange', function () {
                 if (!hadController || swRefreshing) return;
                 try {
-                    if (sessionStorage.getItem('abolfazl-sw-reloaded') === '19') return;
-                    sessionStorage.setItem('abolfazl-sw-reloaded', '19');
+                    if (sessionStorage.getItem('abolfazl-sw-reloaded') === '20') return;
+                    sessionStorage.setItem('abolfazl-sw-reloaded', '20');
                 } catch (e) { /* storage unavailable; reload once anyway */ }
                 swRefreshing = true;
                 window.location.reload();
@@ -1194,14 +1194,14 @@
             });
             // One-time cleanup of caches left by older versions.
             try {
-                if ('caches' in window && localStorage.getItem('abolfazl-cache-version') !== '19') {
+                if ('caches' in window && localStorage.getItem('abolfazl-cache-version') !== '20') {
                     caches.keys()
                         .then(function (keys) {
                             return Promise.all(keys
-                                .filter(function (key) { return key !== 'abolfazl-pwa-v19'; })
+                                .filter(function (key) { return key !== 'abolfazl-pwa-v20'; })
                                 .map(function (key) { return caches.delete(key); }));
                         })
-                        .then(function () { localStorage.setItem('abolfazl-cache-version', '19'); })
+                        .then(function () { localStorage.setItem('abolfazl-cache-version', '20'); })
                         .catch(function () { /* cleanup is best-effort */ });
                 }
             } catch (e) { /* storage unavailable; skip cleanup */ }
