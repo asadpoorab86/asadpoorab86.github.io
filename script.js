@@ -868,7 +868,7 @@ let snakeSpeedMs = 125;
         const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
         const hitWall = head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS;
-        const hitSelf = snake.some(seg => seg.x === head.x && seg.y === head.y);
+        const hitSelf = snake.slice(0, -1).some(seg => seg.x === head.x && seg.y === head.y);
         if (hitWall || hitSelf) {
             endGame();
             return;
@@ -912,7 +912,9 @@ let snakeSpeedMs = 125;
         playUiSound("click");
         drawBoard();
         clearInterval(snakeLoopTimer);
-        snakeLoopTimer = setInterval(step, snakeSpeedMs);
+        snakeLoopTimer = setTimeout(() => {
+            snakeLoopTimer = setInterval(step, snakeSpeedMs);
+        }, 700);
     };
 
     function setDirection(newDir) {
