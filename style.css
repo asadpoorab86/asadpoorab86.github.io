@@ -2231,3 +2231,10 @@ footer {
     header { position: static; padding: 0 3%; }
     .navbar { background: rgba(7, 12, 26, 0.96); padding: 10px 14px; }
 }
+
+html { overflow-x: clip; }
+@media (max-width: 768px) {
+    .chip-1 { right: 0; }
+    .chip-2 { right: 0; }
+    .chip-3 { left: 0; }
+}
