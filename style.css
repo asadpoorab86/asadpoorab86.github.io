@@ -2265,3 +2265,11 @@ html { overflow-x: clip; }
   .dpad-box { padding: 8px; gap: 5px; }
   .dpad-btn { width: 52px; height: 38px; }
 }
+
+@media (max-width: 768px) {
+  .arcade-wrapper { padding: 16px; gap: 12px; }
+  #snake-canvas { height: min(36vh, 280px); }
+  .arcade-sidebar { gap: 10px; }
+  .arcade-sidebar .dpad-box { order: -1; }
+  .arcade-hint { display: none; }
+}
