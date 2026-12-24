@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="assistant.css?v=1">
     <link rel="stylesheet" href="tools.css?v=1">
     <link rel="stylesheet" href="desktop.css?v=2">
+    <link rel="stylesheet" href="tour.css?v=1">
 
     <!-- Goftino Widget -->
     <script type="text/javascript">
@@ -107,6 +108,15 @@
                         </svg>
                     </button>
                 </form>
+
+                <div class="login-hints">
+                    <p class="login-hints__title">🔑 کلیدهای دسترسی آزمایشی (برای ورود، روی هرکدام کلیک کنید)</p>
+                    <div class="login-hints__chips">
+                        <button type="button" class="login-hint-chip" data-code="1234">🏠 سایت اصلی <code dir="ltr">1234</code></button>
+                        <button type="button" class="login-hint-chip" data-code="5678">🎮 گیم‌روم سایبری <code dir="ltr">5678</code></button>
+                        <button type="button" class="login-hint-chip" data-code="0000">💬 پیام‌رسان <code dir="ltr">0000</code></button>
+                    </div>
+                </div>
             </div>
 
             <!-- Cinematic Boot Sequence View -->
@@ -161,6 +171,11 @@
                 </ul>
 
                 <div class="nav-controls">
+                    <!-- Guided Tour Trigger -->
+                    <button type="button" id="tour-open-btn" class="tour-launch" title="تور راهنمای یک‌دقیقه‌ای سایت">
+                        <span aria-hidden="true">🎓</span><span>تور سایت</span>
+                    </button>
+
                     <!-- Desktop Mode Trigger -->
                     <button type="button" id="desktop-open-btn" class="desktop-launch" title="ورود به حالت دسکتاپ Abolfazl.os">
                         <span aria-hidden="true">🖥️</span><span>حالت دسکتاپ</span>
@@ -1154,6 +1169,7 @@
     <script src="tools.js?v=1"></script>
     <script src="desktop.js?v=3"></script>
     <script src="assistant.js?v=5"></script>
+    <script src="tour.js?v=1"></script>
 
     <!-- SERVICE WORKER -->
     <script>
@@ -1163,8 +1179,8 @@
             navigator.serviceWorker.addEventListener('controllerchange', function () {
                 if (!hadController || swRefreshing) return;
                 try {
-                    if (sessionStorage.getItem('abolfazl-sw-reloaded') === '17') return;
-                    sessionStorage.setItem('abolfazl-sw-reloaded', '17');
+                    if (sessionStorage.getItem('abolfazl-sw-reloaded') === '18') return;
+                    sessionStorage.setItem('abolfazl-sw-reloaded', '18');
                 } catch (e) { /* storage unavailable; reload once anyway */ }
                 swRefreshing = true;
                 window.location.reload();
@@ -1178,14 +1194,14 @@
             });
             // One-time cleanup of caches left by older versions.
             try {
-                if ('caches' in window && localStorage.getItem('abolfazl-cache-version') !== '17') {
+                if ('caches' in window && localStorage.getItem('abolfazl-cache-version') !== '18') {
                     caches.keys()
                         .then(function (keys) {
                             return Promise.all(keys
-                                .filter(function (key) { return key !== 'abolfazl-pwa-v17'; })
+                                .filter(function (key) { return key !== 'abolfazl-pwa-v18'; })
                                 .map(function (key) { return caches.delete(key); }));
                         })
-                        .then(function () { localStorage.setItem('abolfazl-cache-version', '17'); })
+                        .then(function () { localStorage.setItem('abolfazl-cache-version', '18'); })
                         .catch(function () { /* cleanup is best-effort */ });
                 }
             } catch (e) { /* storage unavailable; skip cleanup */ }
