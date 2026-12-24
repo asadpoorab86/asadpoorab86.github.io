@@ -2233,8 +2233,4 @@ footer {
 }
 
 html { overflow-x: clip; }
-@media (max-width: 768px) {
-    .chip-1 { right: 0; }
-    .chip-2 { right: 0; }
-    .chip-3 { left: 0; }
-}
+#home { overflow-x: clip; }
