@@ -2248,3 +2248,6 @@ html { overflow-x: clip; }
     .nav-controls { flex-wrap: nowrap; gap: 5px; }
 }
 .section, section[id] { scroll-margin-top: 110px; }
+
+#geo-ping, #geo-elevation { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+@media (min-width: 1024px) and (hover: hover) { .dpad-box { display: none; } }
