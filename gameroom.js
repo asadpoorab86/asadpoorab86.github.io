@@ -878,11 +878,11 @@ function updateDiceOdds() {
 
     if (lowCount <= 0) {
         lowBtn.disabled = true;
-        lowMaxEl.textContent = "-";
+        lowMaxEl.parentElement.style.display = "none";
         lowMultEl.textContent = "غیرممکن (0%)";
     } else {
         lowBtn.disabled = false;
-        lowMaxEl.textContent = String(currentDice - 1);
+        lowMaxEl.parentElement.style.display = ""; lowMaxEl.textContent = String(currentDice - 1);
         const mult = Math.max(1.15, +(11.4 / lowCount).toFixed(2));
         lowMultEl.textContent = `ضریب: ${mult}x`;
         lowBtn.dataset.mult = String(mult);
@@ -890,11 +890,11 @@ function updateDiceOdds() {
 
     if (highCount <= 0) {
         highBtn.disabled = true;
-        highMinEl.textContent = "-";
+        highMinEl.parentElement.style.display = "none";
         highMultEl.textContent = "غیرممکن (0%)";
     } else {
         highBtn.disabled = false;
-        highMinEl.textContent = String(currentDice + 1);
+        highMinEl.parentElement.style.display = ""; highMinEl.textContent = String(currentDice + 1);
         const mult = Math.max(1.15, +(11.4 / highCount).toFixed(2));
         highMultEl.textContent = `ضریب: ${mult}x`;
         highBtn.dataset.mult = String(mult);
