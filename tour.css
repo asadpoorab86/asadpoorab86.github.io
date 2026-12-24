@@ -81,7 +81,8 @@
     padding: 20px;
 }
 .tour-welcome__card {
-    max-width: 420px;
+    box-sizing: border-box;
+    max-width: min(420px, calc(100vw - 40px));
     width: 100%;
     background: var(--bg-secondary);
     border: 1px solid var(--border-accent);
@@ -110,9 +111,10 @@
     border-radius: var(--radius-md);
     box-shadow: 0 0 0 9999px rgba(2, 4, 10, 0.78), 0 0 32px rgba(var(--accent-rgb), 0.55);
     pointer-events: none;
-    transition: top 0.45s ease, left 0.45s ease, width 0.45s ease, height 0.45s ease;
+    transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
 }
 .tour-card {
+    box-sizing: border-box;
     position: fixed;
     z-index: 100001;
     width: min(360px, calc(100vw - 32px));

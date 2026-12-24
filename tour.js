@@ -80,11 +80,14 @@
         var target = document.querySelector(step.selector);
         if (!target || !spotlight || !card) return;
         var rect = target.getBoundingClientRect();
+        var vv = window.visualViewport;
+        var vw = vv ? vv.width : window.innerWidth;
+        var vh = vv ? vv.height : window.innerHeight;
         var pad = 8;
         var top = Math.max(rect.top - pad, 6);
         var left = Math.max(rect.left - pad, 6);
-        var width = Math.min(rect.width + pad * 2, window.innerWidth - 12);
-        var height = Math.min(rect.height + pad * 2, window.innerHeight - 12);
+        var width = Math.min(rect.width + pad * 2, vw - 12);
+        var height = Math.min(rect.height + pad * 2, vh - 12);
         spotlight.style.top = top + "px";
         spotlight.style.left = left + "px";
         spotlight.style.width = width + "px";
@@ -92,12 +95,12 @@
 
         var cardRect = card.getBoundingClientRect();
         var cardTop = top + height + 14;
-        if (cardTop + cardRect.height > window.innerHeight - 10) {
+        if (cardTop + cardRect.height > vh - 10) {
             cardTop = top - cardRect.height - 14;
         }
-        if (cardTop < 10) cardTop = Math.max(10, (window.innerHeight - cardRect.height) / 2);
+        if (cardTop < 10) cardTop = Math.max(10, (vh - cardRect.height) / 2);
         var cardLeft = left + width / 2 - cardRect.width / 2;
-        cardLeft = Math.max(10, Math.min(cardLeft, window.innerWidth - cardRect.width - 10));
+        cardLeft = Math.max(10, Math.min(cardLeft, vw - cardRect.width - 10));
         card.style.top = cardTop + "px";
         card.style.left = cardLeft + "px";
     }
@@ -132,6 +135,7 @@
 
         target.scrollIntoView({ behavior: "smooth", block: "center" });
         window.setTimeout(position, 480);
+        window.setTimeout(position, 800);
         position();
     }
 
