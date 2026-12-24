@@ -2251,3 +2251,7 @@ html { overflow-x: clip; }
 
 #geo-ping, #geo-elevation { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 @media (min-width: 1024px) and (hover: hover) { .dpad-box { display: none; } }
+
+@media (min-width: 769px) and (max-width: 1400px) {
+    .navbar, .nav-controls { flex-wrap: wrap; }
+}
