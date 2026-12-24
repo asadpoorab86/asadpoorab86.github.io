@@ -1,12 +1,12 @@
 /* =========================================
    Website Triple-Key Password & Boot Auth
    1234 -> Main Portfolio
-   5678 -> Secret Cyber Casino Lounge
+   5678 -> Cyber Game Room
    0000 -> Encrypted Cyber Messenger
    ========================================= */
 
 const WEBSITE_PASSWORD = "1234";
-const CASINO_PASSWORD = "5678";
+const GAMEROOM_PASSWORD = "5678";
 const CHAT_PASSWORD = "0000";
 const SESSION_KEY = "abolfazl_authenticated";
 
@@ -33,8 +33,8 @@ loginForm.addEventListener("submit", function (event) {
     const errorMessage = document.getElementById("login-error");
     const enteredCode = passwordInput.value.trim();
 
-    if (enteredCode === WEBSITE_PASSWORD || enteredCode === CASINO_PASSWORD || enteredCode === CHAT_PASSWORD) {
-        const isCasinoRoute = (enteredCode === CASINO_PASSWORD);
+    if (enteredCode === WEBSITE_PASSWORD || enteredCode === GAMEROOM_PASSWORD || enteredCode === CHAT_PASSWORD) {
+        const isGameroomRoute = (enteredCode === GAMEROOM_PASSWORD);
         const isChatRoute = (enteredCode === CHAT_PASSWORD);
         sessionStorage.setItem(SESSION_KEY, "true");
         errorMessage.textContent = "";
@@ -47,11 +47,11 @@ loginForm.addEventListener("submit", function (event) {
             bootSequenceView.hidden = false;
 
             let steps;
-            if (isCasinoRoute) {
+            if (isGameroomRoute) {
                 steps = [
-                    { p: "35%", text: "Verifying VIP Override Key..." },
-                    { p: "75%", text: "Unlocking Secret Cyber Casino Lounge..." },
-                    { p: "100%", text: "Redirecting to VIP Arena..." }
+                    { p: "35%", text: "Verifying Game Room Access Key..." },
+                    { p: "75%", text: "Opening Cyber Game Room..." },
+                    { p: "100%", text: "Redirecting to Game Room..." }
                 ];
             } else if (isChatRoute) {
                 steps = [
@@ -75,8 +75,8 @@ loginForm.addEventListener("submit", function (event) {
             });
 
             setTimeout(() => {
-                if (isCasinoRoute) {
-                    window.location.href = "casino.html";
+                if (isGameroomRoute) {
+                    window.location.href = "gameroom.html";
                     return;
                 }
                 if (isChatRoute) {
@@ -94,8 +94,8 @@ loginForm.addEventListener("submit", function (event) {
                 }, 420);
             }, 950);
         } else {
-            if (isCasinoRoute) {
-                window.location.href = "casino.html";
+            if (isGameroomRoute) {
+                window.location.href = "gameroom.html";
             } else if (isChatRoute) {
                 window.location.href = "chat.html";
             } else {

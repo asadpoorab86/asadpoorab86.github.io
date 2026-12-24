@@ -22,7 +22,7 @@
         { id: "system", title: "وضعیت سیستم", icon: "📊", width: 680, height: 580 },
         { id: "contact", title: "فرم اطلاعات", icon: "📝", width: 580, height: 450 },
         { id: "chat", title: "چت خصوصی", icon: "🔐", width: 520, height: 450 },
-        { id: "casino", title: "کازینو خصوصی", icon: "🎰", width: 520, height: 450 }
+        { id: "gameroom", title: "گیم‌روم خصوصی", icon: "🎮", width: 520, height: 450 }
     ];
 
     var appById = {};
@@ -743,7 +743,7 @@
             case "system": return systemContent();
             case "contact": return contactContent();
             case "chat": return lockedContent("چت خصوصی", "🔐");
-            case "casino": return lockedContent("کازینو خصوصی", "🎰");
+            case "gameroom": return lockedContent("گیم‌روم خصوصی", "🎮");
             default: return "";
         }
     }

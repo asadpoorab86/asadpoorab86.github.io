@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="gold">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090704">
+    <meta name="description" content="گیم‌روم سایبری ابوالفضل چرخ‌تاب - پرواز موشکی، مین‌روب الماس، دستگاه شانس، گردونه امتیاز و تاس؛ شبیه‌سازی احتمال بدون پول واقعی">
+
+    <title>Abolfazl.gameroom | گیم‌روم سایبری</title>
+
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="gameroom.css?v=2">
+</head>
+
+<body>
+
+    <!-- Ambient & Celebration Canvases -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <canvas id="gameroom-bg-canvas" aria-hidden="true"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="aurora-mesh mesh-1" aria-hidden="true"></div>
+    <div class="aurora-mesh mesh-2" aria-hidden="true"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-box" class="toast-box" aria-live="polite"></div>
+
+    <!-- Top Floating Game Room Header -->
+    <header class="gameroom-header">
+        <nav class="gameroom-navbar">
+            <div class="nav-right-group">
+                <a href="index.html" class="back-home-btn" title="بازگشت به پورتفولیو اصلی">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                    <span>بازگشت به سایت</span>
+                </a>
+
+                <div class="brand-title">
+                    <span class="logo-orb"></span>
+                    <span>Abolfazl<span class="mono accent-text">.gameroom</span></span>
+                </div>
+            </div>
+
+            <div class="nav-left-group">
+                <!-- Player Rank Badge -->
+                <div class="player-rank-pill mono" id="player-rank-pill" title="سطح بازیکن بر اساس امتیاز">
+                    <span id="player-rank-icon">🥉</span>
+                    <span id="player-rank-label">BRONZE</span>
+                </div>
+
+                <!-- Virtual Points Score -->
+                <div class="score-pill" title="امتیاز مجازی رایگان">
+                    <span class="score-icon">⭐</span>
+                    <span class="mono score-amount" id="score-balance">1,000</span>
+                    <button type="button" id="refill-score-btn" class="refill-btn" title="دریافت امتیاز روزانه">+ امتیاز</button>
+                </div>
+
+                <!-- Theme Switcher -->
+                <div class="theme-switcher" title="تغییر تم گیم‌روم">
+                    <button type="button" class="theme-dot active" data-set-theme="gold" aria-label="طلایی"></button>
+                    <button type="button" class="theme-dot" data-set-theme="cyan" aria-label="فیروزه‌ای"></button>
+                    <button type="button" class="theme-dot" data-set-theme="emerald" aria-label="زمردی"></button>
+                    <button type="button" class="theme-dot" data-set-theme="violet" aria-label="بنفش"></button>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button type="button" id="sound-toggle-btn" class="icon-action-btn active" title="افکت صوتی">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Live Scores Ticker -->
+    <div class="live-ticker-bar" aria-hidden="true">
+        <div class="ticker-badge mono">
+            <span class="pulse-dot"></span> LIVE SCORES
+        </div>
+        <div class="ticker-viewport">
+            <div class="ticker-track" id="live-ticker-track">
+                <span>🚀 بازیکن #409 در پرواز موشکی ضریب <strong>8.40x</strong> گرفت (+2,100 امتیاز)</span>
+                <span>💎 جایزه ویژه الماس در دستگاه شانس: <strong>15x</strong> (+3,750 امتیاز)</span>
+                <span>💣 عبور از ۸ خانه در مین‌روب الماس با ضریب <strong>6.25x</strong></span>
+                <span>🎡 گردونه امتیاز روی <strong>10x</strong> متوقف شد (+5,000 امتیاز)</span>
+                <span>🚀 بازیکن #409 در پرواز موشکی ضریب <strong>8.40x</strong> گرفت (+2,100 امتیاز)</span>
+                <span>💎 جایزه ویژه الماس در دستگاه شانس: <strong>15x</strong> (+3,750 امتیاز)</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="gameroom-main">
+
+        <!-- ===================================== -->
+        <!-- VIEW 1: GAME SELECTION LOBBY      -->
+        <!-- ===================================== -->
+        <section id="lobby-view" class="lobby-section">
+            <div class="lobby-hero">
+                <span class="player-tag mono">GAME ROOM ACCESS • PROBABILITY ARCADE</span>
+                <h1>سالن اختصاصی <span class="gradient-text">گیم‌روم سایبری</span></h1>
+                <p>بازی مورد نظر خود را انتخاب کنید. این بخش شبیه‌سازی احتمال و تصمیم‌گیری با امتیاز مجازی است و پول واقعی در آن وجود ندارد؛ با افزایش امتیاز، سطح بازیکن شما تا <strong>MASTER</strong> ارتقا می‌یابد.</p>
+            </div>
+
+            <div class="games-lobby-grid">
+                <!-- Game 1: Rocket Flight -->
+                <article class="lobby-card" data-open-game="rocket">
+                    <div class="lobby-card-banner banner-rocket">
+                        <span class="game-badge mono">HOT // MULTIPLIER</span>
+                        <div class="banner-icons">🚀 📈 💥</div>
+                    </div>
+                    <div class="lobby-card-body">
+                        <h3>پرواز موشکی (Rocket Flight)</h3>
+                        <p>موشک نئونی اوج می‌گیرد و ضریب لحظه‌به‌لحظه بالا می‌رود؛ دقیقاً قبل از سقوط موشک امتیاز خود را ثبت کنید!</p>
+                        <div class="lobby-card-footer">
+                            <span class="mono score-tag">MAX: 50.00x</span>
+                            <button type="button" class="play-now-btn">
+                                <span>ورود به بازی</span>
+                                <span>←</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 2: Cyber Mines -->
+                <article class="lobby-card" data-open-game="mines">
+                    <div class="lobby-card-banner banner-mines">
+                        <span class="game-badge mono">STRATEGY // 5x5 GRID</span>
+                        <div class="banner-icons">💎 💣 ✨</div>
+                    </div>
+                    <div class="lobby-card-body">
+                        <h3>مین‌روب الماس (Diamond Mines)</h3>
+                        <p>خانه‌های شبکه ۵×۵ را باز کنید، الماس‌ها را جمع کنید و قبل از برخورد با بمب امتیاز خود را ثبت کنید.</p>
+                        <div class="lobby-card-footer">
+                            <span class="mono score-tag">CUSTOM RISK</span>
+                            <button type="button" class="play-now-btn">
+                                <span>ورود به بازی</span>
+                                <span>←</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 3: Reel Machine -->
+                <article class="lobby-card" data-open-game="reels">
+                    <div class="lobby-card-banner banner-reels">
+                        <span class="game-badge mono">CLASSIC // LEVER</span>
+                        <div class="banner-icons">💎 ⭐ 👑</div>
+                    </div>
+                    <div class="lobby-card-body">
+                        <h3>دستگاه شانس با اهرم مکانیکی</h3>
+                        <p>اهرم کنار دستگاه را بکشید تا سه چرخنده نئونی بچرخند و جایزه ویژه تا ۲۵ برابر امتیاز بگیرید.</p>
+                        <div class="lobby-card-footer">
+                            <span class="mono score-tag">SPECIAL PRIZE: 25x</span>
+                            <button type="button" class="play-now-btn">
+                                <span>ورود به بازی</span>
+                                <span>←</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 4: Wheel of Fortune -->
+                <article class="lobby-card" data-open-game="wheel">
+                    <div class="lobby-card-banner banner-wheel">
+                        <span class="game-badge mono">ROYAL // SPIN</span>
+                        <div class="banner-icons">🎡 ✨ 🏆</div>
+                    </div>
+                    <div class="lobby-card-body">
+                        <h3>گردونه امتیاز</h3>
+                        <p>گردونه ۸ بخشی با فیزیک چرخش و کاهش سرعت تدریجی روی ضرایب امتیاز تا ۱۰ برابر.</p>
+                        <div class="lobby-card-footer">
+                            <span class="mono score-tag">MAX: 10x</span>
+                            <button type="button" class="play-now-btn">
+                                <span>ورود به بازی</span>
+                                <span>←</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 5: Cyber Dice Hi-Lo -->
+                <article class="lobby-card" data-open-game="dice">
+                    <div class="lobby-card-banner banner-dice">
+                        <span class="game-badge mono">PROBABILITY // 1 TO 12</span>
+                        <div class="banner-icons">🎲 🔥 🎯</div>
+                    </div>
+                    <div class="lobby-card-body">
+                        <h3>تاس و پیش‌بینی Hi-Lo</h3>
+                        <p>حدس بزنید عدد تاس بعدی بالاتر یا پایین‌تر از عدد فعلی است؛ همراه با محاسبه زنده احتمال برد.</p>
+                        <div class="lobby-card-footer">
+                            <span class="mono score-tag">LIVE PROBABILITY</span>
+                            <button type="button" class="play-now-btn">
+                                <span>ورود به بازی</span>
+                                <span>←</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- VIEW 2: ACTIVE GAME ARENA             -->
+        <!-- ===================================== -->
+        <section id="game-arena" class="arena-section" hidden>
+            <div class="arena-topbar">
+                <button type="button" id="back-to-lobby-btn" class="lobby-return-btn">
+                    <span>→ بازگشت به لیست بازی‌ها</span>
+                </button>
+
+                <div class="quick-switch-pills">
+                    <button type="button" class="switch-pill" data-open-game="rocket">🚀 پرواز موشکی</button>
+                    <button type="button" class="switch-pill" data-open-game="mines">💎 مین‌روب</button>
+                    <button type="button" class="switch-pill" data-open-game="reels">🎮 دستگاه شانس</button>
+                    <button type="button" class="switch-pill" data-open-game="wheel">🎡 گردونه</button>
+                    <button type="button" class="switch-pill" data-open-game="dice">🎲 تاس Hi-Lo</button>
+                </div>
+            </div>
+
+            <!-- Shared Entry Points Control Bar -->
+            <div class="entry-control-bar">
+                <div class="entry-info">
+                    <span class="mono">ENTRY POINTS (امتیاز هر دور)</span>
+                    <strong class="mono accent-text" id="current-entry-display">50 امتیاز</strong>
+                </div>
+                <div class="entry-presets mono">
+                    <button type="button" class="entry-chip" data-entry="10">10</button>
+                    <button type="button" class="entry-chip active" data-entry="50">50</button>
+                    <button type="button" class="entry-chip" data-entry="100">100</button>
+                    <button type="button" class="entry-chip" data-entry="250">250</button>
+                    <button type="button" class="entry-chip" data-entry="500">500</button>
+                    <button type="button" class="entry-chip special" id="entry-double-btn">2x</button>
+                    <button type="button" class="entry-chip special" id="entry-max-btn">MAX</button>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- GAME 1: ROCKET FLIGHT       -->
+            <!-- ========================= -->
+            <div id="panel-rocket" class="game-panel" hidden>
+                <div class="machine-box">
+                    <div class="machine-header">
+                        <span class="mono">ROCKET FLIGHT // TELEMETRY ENGINE</span>
+                        <div class="rocket-history mono" id="rocket-history">
+                            <span class="hist-pill win">2.45x</span>
+                            <span class="hist-pill lose">1.18x</span>
+                            <span class="hist-pill win">6.80x</span>
+                            <span class="hist-pill win">3.12x</span>
+                        </div>
+                    </div>
+
+                    <div class="rocket-stage">
+                        <canvas id="rocket-canvas" width="640" height="290"></canvas>
+                        <div class="rocket-hud-overlay">
+                            <div class="rocket-mult mono" id="rocket-mult-display">1.00x</div>
+                            <div class="rocket-status" id="rocket-status-text">آماده پرتاب موشک</div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="rocket-action-btn" class="action-big-btn">
+                        <span>🚀 شروع پرواز (شروع بازی)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- GAME 2: DIAMOND MINES     -->
+            <!-- ========================= -->
+            <div id="panel-mines" class="game-panel" hidden>
+                <div class="machine-box">
+                    <div class="machine-header">
+                        <span class="mono">DIAMOND MINES // 5x5 MATRIX</span>
+                        <span class="win-banner mono" id="mines-status-msg">تعداد بمب را انتخاب و شروع کنید</span>
+                    </div>
+
+                    <div class="mines-top-controls">
+                        <div class="mines-count-selector mono">
+                            <span>تعداد بمب:</span>
+                            <button type="button" class="mine-opt active" data-mines="3">3 💣</button>
+                            <button type="button" class="mine-opt" data-mines="5">5 💣</button>
+                            <button type="button" class="mine-opt" data-mines="7">7 💣</button>
+                        </div>
+
+                        <div class="mines-live-stats mono">
+                            <span>ضریب فعلی: <strong class="accent-text" id="mines-mult-display">1.00x</strong></span>
+                            <span>امتیاز فعلی: <strong class="accent-text" id="mines-score-display">0</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="mines-grid" id="mines-grid"></div>
+
+                    <button type="button" id="mines-main-btn" class="action-big-btn">
+                        <span>💎 شروع بازی مین‌روب</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- GAME 3: REEL MACHINE      -->
+            <!-- ========================= -->
+            <div id="panel-reels" class="game-panel" hidden>
+                <div class="machine-box">
+                    <div class="machine-header">
+                        <span class="mono">LUCKY REELS // MECHANICAL LEVER</span>
+                        <span class="win-banner mono" id="reel-result-msg">اهرم را بکشید یا دکمه را بزنید!</span>
+                    </div>
+
+                    <div class="reel-cabinet">
+                        <div class="reels-stage" id="reels-stage" dir="ltr">
+                            <div class="reel-window"><div class="reel-symbol" id="reel-0">💎</div></div>
+                            <div class="reel-window"><div class="reel-symbol" id="reel-1">⭐</div></div>
+                            <div class="reel-window"><div class="reel-symbol" id="reel-2">💎</div></div>
+                        </div>
+
+                        <!-- Mechanical Pull Lever -->
+                        <button type="button" class="reel-lever-assembly" id="reel-lever" title="کشیدن اهرم دستگاه شانس">
+                            <div class="lever-base"></div>
+                            <div class="lever-arm">
+                                <div class="lever-knob"></div>
+                            </div>
+                            <span class="lever-hint mono">PULL</span>
+                        </button>
+                    </div>
+
+                    <button type="button" id="spin-reels-btn" class="action-big-btn">
+                        <span>🎮 چرخاندن دستگاه شانس (SPIN)</span>
+                    </button>
+
+                    <div class="score-table-grid mono">
+                        <div class="score-item"><span>⭐ ⭐ ⭐</span><strong>25x</strong></div>
+                        <div class="score-item"><span>💎 💎 💎</span><strong>15x</strong></div>
+                        <div class="score-item"><span>👑 👑 👑</span><strong>10x</strong></div>
+                        <div class="score-item"><span>⚡ ⚡ ⚡</span><strong>5x</strong></div>
+                        <div class="score-item"><span>🍒 🍒 🍒</span><strong>3x</strong></div>
+                        <div class="score-item"><span>هر ۲ نماد یکسان</span><strong>1.5x</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- GAME 4: WHEEL OF FORTUNE  -->
+            <!-- ========================= -->
+            <div id="panel-wheel" class="game-panel" hidden>
+                <div class="machine-box">
+                    <div class="machine-header">
+                        <span class="mono">SCORE WHEEL</span>
+                        <span class="win-banner mono" id="wheel-result-msg">گردونه را بچرخانید!</span>
+                    </div>
+
+                    <div class="wheel-stage">
+                        <div class="wheel-pointer" aria-hidden="true">▼</div>
+                        <canvas id="wheel-canvas" width="340" height="340"></canvas>
+                    </div>
+
+                    <button type="button" id="spin-wheel-btn" class="action-big-btn">
+                        <span>🎡 چرخاندن گردونه امتیاز</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================= -->
+            <!-- GAME 5: CYBER DICE HI-LO  -->
+            <!-- ========================= -->
+            <div id="panel-dice" class="game-panel" hidden>
+                <div class="machine-box">
+                    <div class="machine-header">
+                        <span class="mono">CYBER DICE // PROBABILITY ENGINE</span>
+                        <span class="win-banner mono" id="dice-result-msg">بالاتر یا پایین‌تر؟</span>
+                    </div>
+
+                    <div class="dice-arena">
+                        <div class="dice-cube" id="dice-cube">
+                            <span class="dice-number mono" id="dice-current-num">6</span>
+                            <span class="dice-sub mono">عدد فعلی (از ۱ تا ۱۲)</span>
+                        </div>
+
+                        <div class="dice-probability-row mono">
+                            <div class="odd-card">
+                                <span>احتمال پایین‌تر (1 تا <span id="low-range-max">5</span>)</span>
+                                <strong id="low-multiplier">ضریب: 2.28x</strong>
+                            </div>
+                            <div class="odd-card">
+                                <span>احتمال بالاتر (<span id="high-range-min">7</span> تا 12)</span>
+                                <strong id="high-multiplier">ضریب: 1.90x</strong>
+                            </div>
+                        </div>
+
+                        <div class="dice-actions">
+                            <button type="button" id="dice-low-btn" class="dice-choice-btn low">
+                                <span>▼ عدد بعدی پایین‌تر است</span>
+                            </button>
+                            <button type="button" id="dice-high-btn" class="dice-choice-btn high">
+                                <span>▲ عدد بعدی بالاتر است</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="gameroom-footer">
+        <p class="mono">ABOLFAZL.OS CYBER GAME ROOM • VIRTUAL POINTS &amp; PROBABILITY SIMULATION</p>
+    </footer>
+
+    <script src="gameroom.js?v=2"></script>
+</body>
+</html>

@@ -199,7 +199,7 @@
         }
 
         /* Private areas first: never reveal a code and never open them directly. */
-        if (hasAny(text, ["کازینو", "casino", "چت خصوصی", "پیام رسان", "پیامرسان", "بخش خصوصی", "بخش های خصوصی", "private"])) {
+        if (hasAny(text, ["گیم‌روم", "گیم روم", "gameroom", "game room", "چت خصوصی", "پیام رسان", "پیامرسان", "بخش خصوصی", "بخش های خصوصی", "private"])) {
             returnToLogin();
             return "این بخش خصوصیه 🔐\nمن نمی‌تونم مستقیم بازش کنم یا کد ورودش رو بگم. تو رو برمی‌گردونم به صفحه ورود تا خودت کد مخصوص اون بخش رو وارد کنی.";
         }
