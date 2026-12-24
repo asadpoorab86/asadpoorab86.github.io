@@ -719,6 +719,7 @@ const snakePauseBtn = document.getElementById("snake-pause-btn");
 
 let snakeRunning = false;
 let snakePaused = false;
+let snakeWaiting = false;
 let snakeLoopTimer = null;
 let snakeSpeedMs = 125;
 
@@ -912,13 +913,16 @@ let snakeSpeedMs = 125;
         playUiSound("click");
         drawBoard();
         clearInterval(snakeLoopTimer);
-        snakeLoopTimer = setTimeout(() => {
-            snakeLoopTimer = setInterval(step, snakeSpeedMs);
-        }, 1500);
+        snakeWaiting = true;
     };
 
     function setDirection(newDir) {
         if (!snakeRunning || snakePaused) return;
+        if (snakeWaiting) {
+            snakeWaiting = false;
+            clearInterval(snakeLoopTimer);
+            snakeLoopTimer = setInterval(step, snakeSpeedMs);
+        }
         if (newDir === "UP" && dir.y !== 1) nextDir = { x: 0, y: -1 };
         if (newDir === "DOWN" && dir.y !== -1) nextDir = { x: 0, y: 1 };
         if (newDir === "LEFT" && dir.x !== 1) nextDir = { x: -1, y: 0 };
