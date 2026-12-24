@@ -2241,3 +2241,10 @@ html { overflow-x: clip; }
 .float-chip { direction: ltr; unicode-bidi: isolate; }
 .code-content { white-space: pre-wrap; overflow-wrap: anywhere; }
 #geo-coords-readout { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+@media (min-width: 769px) {
+    .navbar { max-width: 1420px; flex-wrap: nowrap; }
+    .nav-links a { padding: 6px 7px; font-size: 12px; }
+    .nav-controls { flex-wrap: nowrap; gap: 5px; }
+}
+.section, section[id] { scroll-margin-top: 110px; }
