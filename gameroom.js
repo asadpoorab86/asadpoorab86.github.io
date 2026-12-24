@@ -574,7 +574,7 @@ function finishMinesCashout() {
     mainBtn.innerHTML = `<span>💎 شروع بازی جدید</span>`;
     msgEl.textContent = `امتیاز ثبت شد! +${winPoints} امتیاز (${minesCurrentMult}x)`;
     pushTickerWin("مین‌روب الماس", minesCurrentMult.toFixed(2), winPoints);
-    showToast(`تبریک! ${winPoints} امتیاز از مین‌روب امتیاز را ثبت کردید`);
+    showToast(`تبریک! ${winPoints} امتیاز از مین‌روب گرفتید`);
 }
 
 function handleMineTileClick(idx, tile) {
