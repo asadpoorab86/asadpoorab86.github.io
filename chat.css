@@ -802,3 +802,7 @@ body {
         max-width: 88%;
     }
 }
+
+@media (max-width: 768px) {
+    .chat-layout { grid-template-columns: minmax(0, 1fr); }
+}
