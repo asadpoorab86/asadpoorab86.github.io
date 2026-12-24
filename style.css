@@ -2247,7 +2247,7 @@ html { overflow-x: clip; }
     .nav-links a { padding: 6px 7px; font-size: 12px; }
     .nav-controls { flex-wrap: nowrap; gap: 5px; }
 }
-.section, section[id] { scroll-margin-top: 24px; }
+.section, section[id] { scroll-margin-top: 50px; }
 @media (max-width: 768px) { .section, section[id] { scroll-margin-top: 0; } }
 
 #geo-ping, #geo-elevation { direction: ltr; unicode-bidi: isolate; display: inline-block; }
