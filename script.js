@@ -1004,6 +1004,8 @@ let snakeSpeedMs = 125;
 
     document.addEventListener("keydown", (e) => {
         if (!snakeRunning) return;
+        const t = e.target;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
         const key = e.key.toLowerCase();
         if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) {
             e.preventDefault();
