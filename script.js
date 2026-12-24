@@ -597,7 +597,7 @@ function runCliCommand(rawCmd) {
         const res = `${window.screen.width}x${window.screen.height}`;
         const theme = document.documentElement.getAttribute("data-theme") || "cyan";
         const info = [
-            "   ___   ___   OS: AbolfazlOS v7.0 Spatial",
+            "   ___   ___   OS: AbolfazlOS v8.0 Spatial",
             "  / _ | / _ \\  Host: Hakim Toos CS Node",
             ` / __ |/ ___/  Resolution: ${res} | Geo: ${activeGeoKey.toUpperCase()}`,
             `/_/ |_/_/      Theme: ${theme.toUpperCase()} | Arcade: Ready`
