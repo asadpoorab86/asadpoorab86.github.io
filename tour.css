@@ -117,7 +117,11 @@
     box-sizing: border-box;
     position: fixed;
     z-index: 100001;
-    width: min(360px, calc(100vw - 32px));
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    margin-inline: auto;
+    width: min(380px, calc(100vw - 32px));
     background: var(--bg-secondary);
     border: 1px solid var(--border-accent);
     border-radius: var(--radius-md);

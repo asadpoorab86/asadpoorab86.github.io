@@ -95,16 +95,6 @@
         spotlight.style.width = width + "px";
         spotlight.style.height = height + "px";
 
-        var cardRect = card.getBoundingClientRect();
-        var cardTop = top + height + 14;
-        if (cardTop + cardRect.height > vh - 10) {
-            cardTop = top - cardRect.height - 14;
-        }
-        if (cardTop < 10) cardTop = Math.max(10, (vh - cardRect.height) / 2);
-        var cardLeft = left + width / 2 - cardRect.width / 2;
-        cardLeft = Math.max(10, Math.min(cardLeft, vw - cardRect.width - 10));
-        card.style.top = (cardTop + voy) + "px";
-        card.style.left = (cardLeft + vox) + "px";
     }
 
     function render() {
