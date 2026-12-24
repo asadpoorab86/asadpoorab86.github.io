@@ -2257,3 +2257,11 @@ html { overflow-x: clip; }
     .navbar, .nav-controls { flex-wrap: wrap; }
 }
 
+
+.tech-tags span { direction: ltr; unicode-bidi: isolate; }
+#nationalcode.nc-invalid { border-color: #f87171 !important; box-shadow: 0 0 0 3px rgba(248,113,113,.18); }
+@media (max-width: 768px) {
+  #snake-canvas { width: auto; max-width: 100%; height: min(44vh, 330px); margin-inline: auto; }
+  .dpad-box { padding: 8px; gap: 5px; }
+  .dpad-btn { width: 52px; height: 38px; }
+}

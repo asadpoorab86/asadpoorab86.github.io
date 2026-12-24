@@ -1244,6 +1244,8 @@ if (ncInput && ncStatus) {
         const len = ncInput.value.length;
         ncStatus.textContent = `${len} / 10`;
         ncStatus.classList.toggle("valid", isValidNationalCode(ncInput.value));
+        ncInput.classList.toggle("nc-invalid", len === 10 && !isValidNationalCode(ncInput.value));
+        if (len === 10 && !isValidNationalCode(ncInput.value)) ncStatus.textContent = "کد ملی معتبر نیست";
     });
 }
 

@@ -879,7 +879,7 @@ function updateDiceOdds() {
     if (lowCount <= 0) {
         lowBtn.disabled = true;
         lowMaxEl.parentElement.style.display = "none";
-        lowMultEl.textContent = "غیرممکن (0%)";
+        lowMultEl.textContent = "غیرممکن";
     } else {
         lowBtn.disabled = false;
         lowMaxEl.parentElement.style.display = ""; lowMaxEl.textContent = String(currentDice - 1);
@@ -891,7 +891,7 @@ function updateDiceOdds() {
     if (highCount <= 0) {
         highBtn.disabled = true;
         highMinEl.parentElement.style.display = "none";
-        highMultEl.textContent = "غیرممکن (0%)";
+        highMultEl.textContent = "غیرممکن";
     } else {
         highBtn.disabled = false;
         highMinEl.parentElement.style.display = ""; highMinEl.textContent = String(currentDice + 1);
