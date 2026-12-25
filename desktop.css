@@ -1372,3 +1372,5 @@ body.ab-desktop-open #goftino_w {
 }
 
 body.ab-desktop-open .ab-assistant { display: none !important; }
+
+.ab-desktop__chips span { direction: ltr; unicode-bidi: isolate; }

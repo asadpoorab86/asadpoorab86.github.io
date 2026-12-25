@@ -1,10 +1,10 @@
-const CACHE_NAME = 'abolfazl-pwa-v47';
+const CACHE_NAME = 'abolfazl-pwa-v48';
 const CORE_ASSETS = [
   './',
   './index.html',
   './gameroom.html',
   './chat.html',
-  './style.css?v=24',
+  './style.css?v=25',
   './gameroom.css?v=3',
   './chat.css?v=3',
   './script.js?v=16',
@@ -15,7 +15,7 @@ const CORE_ASSETS = [
   './assistant.js?v=5',
   './tools.css?v=2',
   './tools.js?v=2',
-  './desktop.css?v=4',
+  './desktop.css?v=5',
   './desktop.js?v=4',
   './tour.css?v=5',
   './tour.js?v=4',
